@@ -1,0 +1,65 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    padding: 8px;
+}
+
+/*Posicionar los datos de la empresa*/
+.datos-empresa{
+    text-align: right;
+    font-size: 13px;
+}
+.datos-empresa{
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/*Posicionar logo empresa*/
+img{
+    position: absolute;
+    width: 100px;
+    left: 10px;
+    top: 10px;
+}
+
+/**/
+.title{
+    text-align: center;
+    padding: 10px;
+}
+
+/*Datos del proveedor*/
+.datos-info{
+    font-size: 13px;
+}
+
+/*Configuracion de la table de detalle*/
+table, th, td, tr{
+    border-bottom: 1px solid black;
+    margin: 0 auto;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/*Tamaño */
+table, td, th{
+    font-size: 12px;
+    padding: 5px;
+}
+
+/*Posicionar el total a la derecha*/
+.text-left{
+    text-align: left;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/*Mensaje de la empresa*/
+.mensaje{
+    font-size: 13px;
+    text-align: center;
+    margin-top: 10px;
+}
