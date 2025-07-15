@@ -11,6 +11,11 @@ class Cajas extends Controller
         parent::__construct();
         session_start();
         $this->id_usuario = $_SESSION['id_usuario'];
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
     }
 
 
@@ -19,6 +24,8 @@ class Cajas extends Controller
     {
         $data['script'] = 'cajas.js';
         $data['title'] = 'Movimientos Cajas';
+        // Obtener tipo de gastos
+        $data['tipo_gasto'] = $this->model->getDatos('tipo_gasto');
         $data['caja'] = $this->model->getCaja($this->id_usuario);
         // llamada a la vista 
         $this->instanciaViews->getViews('cajas', 'index', $data);
@@ -56,7 +63,9 @@ class Cajas extends Controller
     public function listar()
     {
         $data = $this->model->getCajas();
-
+        for ($i=0; $i < count($data); $i++) { 
+            $data[$i]['accion'] = '<a href="'.BASE_URL.'cajas/historialReporte/'.$data[$i]['id_caja'].'" target="_blank" class="btn btn-danger"><i class="fas fa-file-pdf"></i></a>';
+        }
         echo json_encode($data);
         die();
     }
@@ -64,20 +73,20 @@ class Cajas extends Controller
     // registrar gasto
     public function registrarGasto()
     {
-        if (isset($_POST['monto']) && isset($_POST['descripcion'])) {
+        if (isset($_POST['monto']) && isset($_POST['gasto'])) {
             if (empty($_POST['monto'])) {
                 $res = array('msg' => 'EL MONTO ES REQUERIDO', 'type' => 'warning');
-            } else if (empty($_POST['descripcion'])) {
-                $res = array('msg' => 'LA DESCRIPCION ES REQUERIDO', 'type' => 'warning');
+            } else if (empty($_POST['gasto'])) {
+                $res = array('msg' => 'TIPO GASTO ES REQUERIDO', 'type' => 'warning');
             } else {
                 $monto = strClean($_POST['monto']);
+                $idTipoGasto =  strClean($_POST['gasto']);
                 // obtener datos
                 $verificaMonto = $this->getDatos();
                 $ingresos = $verificaMonto['saldo'];
                 if ($monto > $ingresos) {
                     $res = array('msg' => 'NO HAY DINERO EN LA CAJA', 'type' => 'error');
                 } else {
-                    $descripcion = strClean($_POST['descripcion']);
                     $foto = $_FILES['foto'];
                     $nombreFoto = $foto['name'];
                     $tmp = $foto['tmp_name'];
@@ -87,7 +96,7 @@ class Cajas extends Controller
                         $fecha = date('YmdHis');
                         $destino = 'assets/images/gastos/' . $fecha . '.jpg';
                     }
-                    $data = $this->model->registrarGasto($monto, $descripcion, $destino, $this->id_usuario);
+                    $data = $this->model->registrarGasto($monto, $destino, $idTipoGasto, $this->id_usuario);
                     if ($data > 0) {
                         if (!empty($nombreFoto)) {
                             move_uploaded_file($tmp, $destino);
@@ -154,7 +163,7 @@ class Cajas extends Controller
         $montoInicial = $this->model->getCaja($this->id_usuario);
 
         // Egresos
-        $data['egresos'] = number_format($compras + $gastos, 2, '.');
+        $data['egresos'] = number_format($compras + $gastos, 2, '.', '');
         // Ingresos
         $data['ingresos'] = number_format(($ventas + $reservaciones + $abonos) - $descuentos, 2, '.', '');
         // Monto Inicial
@@ -179,11 +188,79 @@ class Cajas extends Controller
         ob_start();
 
         // Titulo
-        $data['title'] = 'REPORTE';
+        $data['title'] = 'REPORTE ACTUAL';
+        $data['actual'] = true;
         // Llamar a la funcion para obtener informacion de la empresa
         $data['empresa'] = $this->model->getEmpresa();
         // Llamar a la funcion para obtener informacion de la venta
         $data['movimientos'] = $this->getDatos();
+
+        // Llamar a la funcion
+        // Llamar a una vista
+        $this->instanciaViews->getViews('cajas', 'reporte', $data);
+        // La vista la guardamos en memoria
+        $html = ob_get_clean();
+
+
+        // instantiate and use the dompdf class
+        $dompdf = new Dompdf();
+        $options = $dompdf->getOptions();
+        $options->set('isJavascriptEnabled', true);
+        $options->set('isRemoteEnabled', true);
+        $dompdf->setOptions($options);
+        $dompdf->loadHtml($html);
+
+        // Tamaño del pdf
+        $dompdf->setPaper('A4', 'vertical');
+        
+        // Render the HTML as PDF
+        $dompdf->render();
+        // Nombre reporte
+        $dompdf->stream('ticket.pdf', array('Attachment' => false));
+    }
+
+    // Cerrar caja
+    public function cerrarCaja(){
+        $data = $this->getDatos();
+        $ventas = $this->model->getTotalVentas($this->id_usuario);
+        $fecha_cierre = date('Y-m-d');
+        $montoFinal = $data['ingresos'];
+        $totalVentas = $ventas['total'];
+        $egresos = $data['egresos'];
+        $gastos = $data['gastos'];
+        // proceso se cerra la caja
+        $result = $this->model->cierreCaja($fecha_cierre, $montoFinal, $totalVentas, $egresos, $gastos, $this->id_usuario);
+        if ($result == 1){
+            // Actualizar apertura en todas la tablas relaciondas
+            $this->model->actualizarApertura('compras', $this->id_usuario);
+            $this->model->actualizarApertura('gastos', $this->id_usuario);
+            $this->model->actualizarApertura('ventas', $this->id_usuario);
+            $this->model->actualizarApertura('abonos', $this->id_usuario);
+            $this->model->actualizarApertura('detalle_reservaciones', $this->id_usuario);
+            $res = array('msg' => 'CAJA CERRADA', 'type' => 'success');
+        }else{
+            $res = array('msg' => 'ERROR AL CERRAR CAJA', 'type' => 'error');
+        }
+        echo json_encode($res);
+        die();
+    }
+
+    public function historialReporte($idCaja){
+         ob_start();
+
+        // Titulo
+        $data['title'] = 'REPORTE' . $idCaja;
+        $data['idCaja'] = $idCaja;
+        $data['actual'] = false;
+        // Llamar a la funcion para obtener informacion de la empresa
+        $data['empresa'] = $this->model->getEmpresa();
+        // Llamar a la funcion para obtener informacion de la venta
+        $datos = $this->model->getHistorialCajas($idCaja);
+        $data['movimientos']['montoInicialDecimal'] = $datos['monto_inicial'];
+        $data['movimientos']['ingresosDecimal'] = $datos['monto_final'];
+        $data['movimientos']['egresosDecimal'] = $datos['egresos'];
+        $data['movimientos']['gastosDecimal'] = $datos['gastos'];
+        $data['movimientos']['saldoDecimal'] = $datos['monto_inicial'] + $datos['monto_final'];
 
         // Llamar a la funcion
         // Llamar a una vista

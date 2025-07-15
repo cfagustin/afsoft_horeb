@@ -4,6 +4,7 @@
 // Heredar de la clase Controller
 class Usuarios extends Controller
 {
+    private $id_usuario;
 
     // Se ejecuta al inicio de cada clase declarada
     public function __construct()
@@ -12,6 +13,12 @@ class Usuarios extends Controller
         parent::__construct();
         // Iniciar la sesion
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
+        $this->id_usuario = $_SESSION['id_usuario'];
     }
 
 
@@ -221,5 +228,124 @@ class Usuarios extends Controller
         }
         echo json_encode($res, JSON_UNESCAPED_UNICODE);
         die();
+    }
+
+
+    // perfil
+    public function perfil()
+    {
+        $data['title'] = 'Datos del usuario';
+        $data['script'] = 'perfil.js';
+        $data['usuario'] = $this->model->obtener($this->id_usuario);
+        $this->instanciaViews->getViews('usuarios', 'perfil', $data);
+    }
+
+
+    // modificar datos del perfil
+    public function modificarDatos()
+    {
+        // obtener los name del formulario
+        $nombre = strClean($_POST['nombrePerfil']);
+        $apellido = strClean($_POST['apellidoPerfil']);
+        $correo = strClean($_POST['correoPerfil']);
+        $telefono = strClean($_POST['telefonoPerfil']);
+        $direccion = strClean($_POST['direccionPerfil']);
+        $perfil = strClean($_POST['perfil']);
+        $claveActual = strClean($_POST['claveActualPerfil']);
+        $claveNueva = strClean($_POST['claveNuevaPerfil']);
+/*
+        $foto = $_FILES['fotoPerfil'];
+        $nombreFoto = $foto['name'];
+        $tmp = $foto['tmp_name'];
+        $verificarPerfil = $this->model->obtener($this->id_usuario);
+        $destino = $verificarPerfil['perfil'];
+
+        if (!empty($nombreFoto)) {
+            if(file_exists($destino)){
+                unlink($destino);
+            }
+            $perfil =  date('YmdHis') . $correo . '.jpg';
+            $destino =  'assets/images/perfil/' . $perfil;
+        }
+*/
+
+        if (empty($nombre)) {
+            $res =  array('msg' => 'LOS NOMBRES SON REQUERIDO*', 'type' => 'warning');
+        } else if (empty($apellido)) {
+            $res =  array('msg' => 'LOS APELLIDOS SON REQUERIDO*', 'type' => 'warning');
+        } else if (empty($correo)) {
+            $res =  array('msg' => 'EL TELEFONO ES REQUERIDO*', 'type' => 'warning');
+        } else if (empty($telefono)) {
+            $res =  array('msg' => 'EL CORREO ES REQUERIDO*', 'type' => 'warning');
+        } else if (empty($direccion)) {
+            $res =  array('msg' => 'LA DIRECCION ES REQUERIDO*', 'type' => 'warning');
+        } else if (empty($perfil)) {
+            $res =  array('msg' => 'EL PERFIL ES REQUERIDO*', 'type' => 'warning');
+        }else {
+            $verificarClave = $this->model->obtener($this->id_usuario);
+            if (empty($claveNueva)) {
+                $hash = $verificarClave['clave'];
+                // Valida si ya existen los datos en la bd (correo)
+                $verificaCorreo = $this->model->getValidar('correo', $correo, 'actualizar', $this->id_usuario);
+                if (empty($verificaCorreo)) {
+                    // valida si ya existen los datos en la bd (telefono)
+                    $verificaTelefono = $this->model->getValidar('telefono', $telefono, 'actualizar', $this->id_usuario);
+                    if (empty($verificaTelefono)) {
+                        $data = $this->model->modelModificarDatos($nombre, $apellido, $correo, $telefono, $direccion, $hash, $perfil, $this->id_usuario);
+
+                        if ($data == 1) {
+                            /*
+                            if (!empty($nombreFoto)) {
+                                move_uploaded_file($tmp, $destino);
+                            }
+                            */
+                            $res =  array('msg' => 'DATOS MODIFICADOS', 'type' => 'success', 'clave' => true);
+                        } else {
+                            $res =  array('msg' => 'ERROR AL MODIFICAR', 'type' => 'error');
+                        }
+                    } else {
+                        $res =  array('msg' => 'EL TELEFONO DEBE SER UNICO', 'type' => 'warning');
+                    }
+                } else {
+                    $res =  array('msg' => 'EL CORREO DEBE SER UNICO', 'type' => 'warning');
+                }
+            } else {
+                if (password_verify($claveActual, $verificarClave['clave'])) {
+                    // Valida si ya existen los datos en la bd (correo)
+                    $verificaCorreo = $this->model->getValidar('correo', $correo, 'actualizar', $this->id_usuario);
+                    if (empty($verificaCorreo)) {
+                        // valida si ya existen los datos en la bd (telefono)
+                        $verificaTelefono = $this->model->getValidar('telefono', $telefono, 'actualizar', $this->id_usuario);
+                        if (empty($verificaTelefono)) {
+                            $hash = password_hash($claveNueva, PASSWORD_DEFAULT);
+                            $data = $this->model->modelModificarDatos($nombre, $apellido, $correo, $telefono, $direccion, $hash, $perfil, $this->id_usuario);
+
+                            if ($data == 1) {
+                                /*
+                                if (!empty($nombreFoto)) {
+                                    move_uploaded_file($tmp, $destino);
+                                }*/
+                                $res =  array('msg' => 'DATOS MODIFICADOS', 'type' => 'success', 'clave' => true);
+                            } else {
+                                $res =  array('msg' => 'ERROR AL MODIFICAR', 'type' => 'error');
+                            }
+                        } else {
+                            $res =  array('msg' => 'EL TELEFONO DEBE SER UNICO', 'type' => 'warning');
+                        }
+                    } else {
+                        $res =  array('msg' => 'EL CORREO DEBE SER UNICO', 'type' => 'warning');
+                    }
+                } else {
+                    $res =  array('msg' => 'CONTRASEÑA ACTUAL INCORRECTA ', 'type' => 'warning');
+                }
+            }
+        }
+        echo json_encode($res, JSON_UNESCAPED_UNICODE);
+        die();
+    }
+
+    public function salir(){
+        session_destroy();
+        header('Location: '. BASE_URL);
     }
 }

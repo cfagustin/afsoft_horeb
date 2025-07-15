@@ -64,10 +64,10 @@ class VentasModel extends Query
     }
 
     // Disminuir stock
-    public function actualizaStock($cantidad, $idProducto)
+    public function actualizaStock($cantidad, $ventas, $idProducto)
     {
-        $sql = "UPDATE productos SET cantidad = ? WHERE id_producto = ?";
-        $array = array($cantidad, $idProducto);
+        $sql = "UPDATE productos SET cantidad = ?, ventas = ? WHERE id_producto = ?";
+        $array = array($cantidad, $ventas, $idProducto);
         return $this->actualizar($sql, $array);
     }
 

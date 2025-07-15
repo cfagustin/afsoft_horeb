@@ -13,12 +13,16 @@ class ReservacionesModel extends Query
         return $this->consultarTodos($sql);
     }
 
+
+    // Obtener el producto por id
     public function getProducto($idProducto)
     {
         $sql = "SELECT * FROM productos WHERE id_producto = $idProducto";
         return $this->consultar($sql);
     }
 
+
+    // Registro de reservaciones
     public function registrarReservacion($productos, $fechaEvento, $fechaEntrega, $abono, $hora, $total, $metodo, $descuento, $lugar, $observacion, $color, $idEvento, $idCliente, $idUsuario)
     {
         // Obtener el id_venta maximo previo a insertar la reservacion
@@ -49,6 +53,27 @@ class ReservacionesModel extends Query
     }
 
 
+    // Disminuir stock
+    public function actualizaStock($cantidad, $idProducto)
+    {
+        $sql = "UPDATE productos SET cantidad = ? WHERE id_producto = ?";
+        $array = array($cantidad, $idProducto);
+        return $this->actualizar($sql, $array);
+    }
+
+
+    // Registrar movimientos
+    public function registrarMovimiento($movimiento, $accion, $cantidad, $stockActual, $idProducto, $idUsuario)
+    {
+        $sql = "INSERT INTO inventarios (movimiento, accion, cantidad, stock_actual, id_producto, id_usuario)
+                VALUES(?,?,?,?,?,?)";
+        $array = array($movimiento, $accion, $cantidad, $stockActual, $idProducto, $idUsuario);
+        $data = $this->insertar($sql, $array);
+        return $data;
+    }
+
+
+    // Registrar vales cuando el cliente realiza una reservacion al CREDITO
     public function registrarVale($monto, $fecha, $hora, $idReservacion)
     {
         $sql = "INSERT INTO vales(monto, fecha, hora, id_reservacion) VALUES(?,?,?,?)";
@@ -58,13 +83,13 @@ class ReservacionesModel extends Query
     }
 
 
-    // Disminuir stock
-    public function actualizaStock($cantidad, $idProducto)
-    {
-        $sql = "UPDATE productos SET cantidad = ? WHERE id_producto = ?";
-        $array = array($cantidad, $idProducto);
-        return $this->actualizar($sql, $array);
+    // Registrar detalle 
+    public function registrarDetalle($monto, $idReseracion, $idUsuario){
+        $sql= "INSERT INTO detalle_reservaciones (monto, id_reservacion, id_usuario) VALUES (?,?,?)";
+        $array = array($monto, $idReseracion, $idUsuario);
+        return $this->insertar($sql, $array);  
     }
+
 
     // Lista Historial reservaciones
     public function getHistorialReservaciones()
@@ -76,6 +101,7 @@ class ReservacionesModel extends Query
         return $this->consultarTodos($sql);
     }
 
+
     // Anular reservacion
     public function anular($idReservacion)
     {
@@ -85,12 +111,14 @@ class ReservacionesModel extends Query
         return $this->actualizar($sql, $array);
     }
 
+
     // Obtener la informacion de la empresa
     public function getEmpresa()
     {
         $sql = "SELECT * FROM configuraciones";
         return $this->consultar($sql);
     }
+
 
     // Obtener la informacion de la reservacion
     public function getReservacion($idReservacion)
@@ -102,6 +130,7 @@ class ReservacionesModel extends Query
                 WHERE a.id_reservacion = $idReservacion";
         return $this->consultar($sql);
     }
+
 
     // Obtener las reservas o vales
     public function getReservas()
@@ -123,6 +152,7 @@ class ReservacionesModel extends Query
         return $this->consultar($sql);
     }
 
+
     // Procesar entrega
     public function procesarEntrega($abono, $estado, $idReservacion)
     {
@@ -133,13 +163,13 @@ class ReservacionesModel extends Query
         return $this->actualizar($sql, $array);
     }
 
-    // Registrar movimiento
-    public function registrarMovimiento($movimiento, $accion, $cantidad, $stockActual, $idProducto, $idUsuario)
+    // Actualizar detalle reservacion
+    public function actualizarDetalleReservacion($abono, $idReservacion)
     {
-        $sql = "INSERT INTO inventarios (movimiento, accion, cantidad, stock_actual, id_producto, id_usuario)
-                VALUES(?,?,?,?,?,?)";
-        $array = array($movimiento, $accion, $cantidad, $stockActual, $idProducto, $idUsuario);
-        $data = $this->insertar($sql, $array);
-        return $data;
+         $sql = "UPDATE detalle_reservaciones SET monto = ?
+                WHERE id_reservacion = ?";
+
+        $array = array($abono, $idReservacion);
+        return $this->actualizar($sql, $array);
     }
 }

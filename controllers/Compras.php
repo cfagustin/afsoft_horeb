@@ -15,6 +15,11 @@ class Compras extends Controller
         require_once 'controllers/Cajas.php';
         //crear instancia
         $this->caja = new Cajas();
+         // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
         $this->idUsuario = $_SESSION['id_usuario'];
     }
 

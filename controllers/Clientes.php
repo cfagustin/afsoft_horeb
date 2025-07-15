@@ -7,6 +7,11 @@ class Clientes extends Controller
         parent::__construct();
         // Iniciar la sesion
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
     }
 
     // Funcion index

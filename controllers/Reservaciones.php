@@ -11,6 +11,11 @@ class reservaciones extends Controller
     {
         parent::__construct();
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
         $this->idUsuario = $_SESSION['id_usuario'];
     }
 
@@ -82,25 +87,30 @@ class reservaciones extends Controller
                 }
 
                 $datosProductos = json_encode($array['producto']);
+                // Registro en la tabla reservacion
                 $reservacionID = $this->model->registrarReservacion($datosProductos, $fechaEvento, $fechaEntrega, $abono, $hora, $total, $metodo, $descuento, $lugar, $observacion, $color, $idEvento, $idCliente,  $this->idUsuario);
                 if ($reservacionID > 0) {
                     // registro de movimiento reservacion 
                     foreach ($datos['productos'] as $producto) {
-                        //Actualizar stock
+                        //Actualizar la tabla de productos (stock)
                         $cantidadNueva = $result['cantidad'] - $producto['cantidad'];
                         //Llamamos funcion en el modelo
                         $this->model->actualizaStock($cantidadNueva, $result['id_producto']);
 
                         $movimiento = 'Reservacion N°:' . $reservacionID;
                         //$cantidad = -$producto['cantidad'];
+                        // Registro en la tabla inventarios el tipo de movimiento realizado (SALIDA O ENTRADA)
                         $this->model->registrarMovimiento($movimiento, 'SALIDA', $producto['cantidad'], $cantidadNueva, $producto['id'], $this->idUsuario);
                     }
 
+                    // Al credito se debe de registrar 
                     if ($metodo == 'CREDITO') {
                         $monto = $total - $descuento;
-                        // Agregar registro de vale
+                        // Registrar en la tabla vale 
                         $vale = $this->model->registrarVale($monto, $fecha, $hora, $reservacionID);
                     }
+                    // Registrar en la tabla detalle reservacion
+                    $registrarDetalle = $this->model->registrarDetalle($abono, $reservacionID, $this->id_usuario);
 
                     // Si el check de impresion directo
                     /*
@@ -366,9 +376,13 @@ class reservaciones extends Controller
     // procesar entrega
     function procesarEntrega($idReserva)
     {
+        // Obtener datos de la reserva
         $reserva = $this->model->getDatosReserva($idReserva);
+        // Actualizamos el abono el estado de la tabla reservación porque ya se entrego y el cliente cancelo
         $data = $this->model->procesarEntrega($reserva['total'], 0, $idReserva);
         if ($data == 1) {
+            // Actualizar la tabla detalle reservaciones
+            $this->model->actualizarDetalleReservacion($reserva['total'], $idReserva);
             $res = array('msg' => 'PROCESADO CON ÉXITO', 'type' => 'success');
         } else {
             $res = array('msg' => 'ERROR AL PROCESAR', 'type' => 'error');

@@ -11,6 +11,11 @@ class Cotizaciones extends Controller
     {
         parent::__construct();
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
         $this->idUsuario = $_SESSION['id_usuario'];
     }
 

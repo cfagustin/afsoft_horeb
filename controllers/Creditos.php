@@ -5,10 +5,17 @@ use Dompdf\Dompdf;
 
 class Creditos extends Controller{
 
+    private $id_usuario;
     function __construct(){
         parent::__construct();
         // Iniciar la sesion
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
+        $this->id_usuario = $_SESSION['id_usuario'];
     }
 
     // Funcion index
@@ -99,7 +106,7 @@ class Creditos extends Controller{
         if (!empty($datos)){
             $idCredito = strClean($datos['idCredito']);
             $abonar = strClean($datos['abonado']);
-            $data = $this->model->registrarAbonos($abonar, $idCredito);
+            $data = $this->model->registrarAbonos($abonar, $idCredito, $this->id_usuario);
             if ($data > 0){
                 $res = array('msg' => 'ABONO REGISTRADO', 'type' => 'success');
             } else{

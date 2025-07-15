@@ -20,6 +20,11 @@ class Ventas extends Controller
     {
         parent::__construct();
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
         $this->idUsuario = $_SESSION['id_usuario'];
     }
 
@@ -84,8 +89,9 @@ class Ventas extends Controller
                             $result = $this->model->getProducto($producto['id']);
                             //Actualizar stock
                             $cantidadNueva = $result['cantidad'] - $producto['cantidad'];
+                            $totalVentas = $result['ventas'] + $producto['cantidad'];
                             //Llamamos funcion en el modelo
-                            $this->model->actualizaStock($cantidadNueva, $result['id_producto']);
+                            $this->model->actualizaStock($cantidadNueva, $totalVentas, $result['id_producto']);
 
                             //
                             $movimiento = 'Venta N°:' . $ventaID;
@@ -169,6 +175,7 @@ class Ventas extends Controller
                     $result = $this->model->getProducto($producto['id']);
                     //Actualizar stock
                     $cantidadNueva = $result['cantidad'] + $producto['cantidad'];
+                     $totalVentas = $result['ventas'] - $producto['cantidad'];
                     // Llamamos funcion en el modelo
                     $this->model->actualizaStock($cantidadNueva, $producto['id']);
 

@@ -9,6 +9,10 @@
                 <a class="dropdown-toggle dropdown-toggle-nocaret" href="#" data-bs-toggle="dropdown"><i class='bx bx-dots-horizontal-rounded font-22 text-option'></i>
                 </a>
                 <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="<?php echo BASE_URL . '' . 'productos/reporteEXCEL'; ?>"><i class="fas fa-file-pdf text-success"></i> Reporte Excel</a>
+                    </li>
+                    <li><a class="dropdown-item" href="<?php echo BASE_URL . '' . 'productos/generarBarcode'; ?>" target="_blank"><i class="fas fa-barcode"></i> Genera Barcode</a>
+                    </li>
                     <li><a class="dropdown-item" href="<?php echo BASE_URL . '' . 'productos/inactivos'; ?>"><i class="fa-solid fa-person-arrow-down-to-line text-danger"></i> Inactivos</a>
                     </li>
                 </ul>

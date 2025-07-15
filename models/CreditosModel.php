@@ -57,12 +57,12 @@ class CreditosModel extends Query
 
 
     // Abonar
-    public function registrarAbonos($abonado, $idCredito)
+    public function registrarAbonos($abonado, $idCredito, $idUsuario)
     {
-        $sql = "INSERT INTO abonos (abono, id_credito) 
-                            VALUES (?,?)";
+        $sql = "INSERT INTO abonos (abono, id_credito, id_usuario) 
+                            VALUES (?,?,?)";
 
-        $array = array($abonado, $idCredito);
+        $array = array($abonado, $idCredito, $idUsuario);
         return $this->insertar($sql, $array);
     }
 

@@ -12,7 +12,7 @@
     <table id="datos-empresa">
         <tr>
             <td class="logo">
-                <img src="<?php echo BASE_URL .'assets/images/logoEmpresa.png' ?>" alt="">
+                <img src="<?php echo BASE_URL .'assets/images/logo_afsoft.png' ?>" alt="">
             </td>
             <td class="info-empresa">
                 <p><?php echo $data['empresa']['nombre_empresa'] ?></p>

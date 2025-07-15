@@ -38,7 +38,7 @@
         <div class="sidebar-wrapper" data-simplebar="true">
             <div class="sidebar-header">
                 <div>
-                    <img src="<?php echo BASE_URL; ?>assets/images/logoServifiesta.png" class="logo-icon" alt="logo icon">
+                    <!--<img>assets/images/logoServifiesta.png" class="logo-icon" alt="logo icon">-->
                 </div>
                 <div>
                     <h4 class="logo-text">AFSOFT</h4>
@@ -82,6 +82,8 @@
                         <li> <a href="<?php echo BASE_URL.'medidas'; ?>"><i class="bx bx-right-arrow-alt"></i>Medidas</a>
                         </li>
                         <li> <a href="<?php echo BASE_URL.'productos';?>"><i class="bx bx-right-arrow-alt"></i>Productos</a>
+                        </li>
+                        <li> <a href="<?php echo BASE_URL.'gastos';?>"><i class="bx bx-right-arrow-alt"></i>Tipo Gastos</a>
                         </li>
                     </ul>
                 </li>
@@ -181,7 +183,7 @@
                             </div>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
-                            <li><a class="dropdown-item" href="javascript:;"><i class="bx bx-user"></i><span>Profile</span></a>
+                            <li><a class="dropdown-item" href="<?php echo BASE_URL . 'usuarios/perfil'; ?>"><i class="bx bx-user"></i><span>Perfil</span></a>
                             </li>
                             <li>
                                 <div class="dropdown-divider mb-0"></div>

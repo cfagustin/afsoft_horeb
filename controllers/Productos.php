@@ -1,4 +1,11 @@
 <?php
+require 'vendor/autoload.php';
+use Dompdf\Dompdf;
+// GENERAR LOS ARCHIVO EXCEL 
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Style\Color;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 
 class Productos extends Controller
 {
@@ -7,6 +14,11 @@ class Productos extends Controller
         parent::__construct();
         // Iniciar la sesion
         session_start();
+        // URLS PRIVADAS: Nos redirecciona al login
+        if(empty($_SESSION['id_usuario'])){
+            header('Location: ' . BASE_URL);
+            exit;
+        }
     }
 
     // Funcion index
@@ -295,4 +307,97 @@ class Productos extends Controller
         echo json_encode($array, JSON_UNESCAPED_UNICODE);
         die();
     }
+
+
+
+
+    // REPORTE DE EXCEL PRODUCTOS
+    public function reporteEXCEL(){
+        $spreadsheet = new Spreadsheet();
+        $spreadsheet->getProperties()->setCreator($_SESSION['nombre_usuario']);
+        $spreadsheet->getProperties()->setTitle("Listado de Productos");
+
+        $spreadsheet->setActiveSheetIndex(0);
+        $hojaActiva = $spreadsheet->getActiveSheet();
+        // Establecer tamaños de las celdas
+        $hojaActiva->getColumnDimension('A')->setWidth(50);
+        $hojaActiva->getColumnDimension('B')->setWidth(10);
+        $hojaActiva->getColumnDimension('C')->setWidth(20);
+        $hojaActiva->getColumnDimension('D')->setWidth(20);
+        $hojaActiva->getColumnDimension('E')->setWidth(30);
+
+        // FORMATEAR CELDAS
+        $spreadsheet->getActiveSheet()->getStyle('A1:E1')->getFill()
+            ->setFillType(Fill::FILL_SOLID)
+            ->getStartColor()->setARGB('4776e6');
+
+        $spreadsheet->getActiveSheet()->getStyle('A1:E1')->getFont()->getColor()->setARGB(Color::COLOR_WHITE);
+        // Agregar nombre de las celdas
+        $hojaActiva->setCellValue('A1', 'Producto');
+        $hojaActiva->setCellValue('B1', 'Cantidad');
+        $hojaActiva->setCellValue('C1', 'Precio Compra');
+        $hojaActiva->setCellValue('D1', 'Precio Venta');
+        $hojaActiva->setCellValue('E1', 'Categoria');
+        
+        // Agregar productos a las celdas
+        $fila = 2;
+        $productos = $this->model->getProductos(1);
+        foreach ($productos as $producto) {
+            $hojaActiva->setCellValue('A'.$fila, $producto['descripcion']);
+            $hojaActiva->setCellValue('B'.$fila, $producto['cantidad']);
+            $hojaActiva->setCellValue('C'.$fila, $producto['precio_compra']);
+            $hojaActiva->setCellValue('D'.$fila, $producto['precio_venta']);
+            $hojaActiva->setCellValue('E'.$fila, $producto['categoria']);
+            $fila++;
+        }
+        
+        // Otra opcion que se puede utilizar
+        //$spreadsheet->getProperties()
+        //    ->setCreator($_SESSION['nombre_usuario'])
+        //    ->setTitle("Top Productos");
+        
+        //$activeWorksheet = $spreadsheet->getActiveSheet();
+        //$activeWorksheet->setCellValue('A1', 'Hello World !');
+
+        //Generar archivo Excel
+        header('Content-Type: application/vnd.ms-excel');
+        header('Content-Disposition: attachment;filename="productos.xlsx"');
+        $writer = IOFactory::createWriter($spreadsheet, 'Xlsx');
+        $writer->save('php://output');
+    }
+
+
+    function generarBarcode() {
+        
+        $data['productos'] = $this->model->getProductos(1);
+        $generator = new Picqer\Barcode\BarcodeGeneratorPNG();
+    
+        $ruta = 'assets/images/barcode/';
+        foreach ($data['productos'] as $producto) {
+            file_put_contents($ruta. $producto['id_producto']. '.png', $generator->getBarcode($producto['codigo'], $generator::TYPE_CODE_128, 3, 50));   
+        }
+
+        ob_start();
+        // Titulo
+        $data['title'] = 'Barcode';
+       
+        $this->instanciaViews->getViews('reportes', 'barcode', $data);
+        $html = ob_get_clean();
+         // instantiate and use the dompdf class
+        $dompdf = new Dompdf();
+        $options = $dompdf->getOptions();
+        $options->set('isJavascriptEnabled', true);
+        $options->set('isRemoteEnabled', true);
+        $dompdf->setOptions($options);
+        $dompdf->loadHtml($html);
+
+        // Tamaño del pdf
+        $dompdf->setPaper('A4', 'vertical');
+        
+        // Render the HTML as PDF
+        $dompdf->render();
+        // Nombre reporte
+        $dompdf->stream('barcode.pdf', array('Attachment' => false));
+    }
+
 }

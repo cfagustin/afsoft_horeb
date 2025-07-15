@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reporte</title>
+    <title><?php echo $data['title']; ?></title>
     <link rel="stylesheet" href="<?php echo BASE_URL .'assets/css/factura.css'?>">
 </head>
 <body>
@@ -23,8 +23,12 @@
             <td class="info-venta">
                 <div class="container-factura">
                     <span class="factura">MOVIMIENTOS</span>
+                    <?php if ($data['actual']) {?>
                     <p>Actual</p>
                     <p><?php echo $_SESSION['nombre_usuario']?></p>
+                    <?php }else{?>
+                        <p>N°: <strong><?php echo $data['idCaja']; ?></strong></p>
+                    <?php } ?>
                 </div>
             </td>
         </tr>

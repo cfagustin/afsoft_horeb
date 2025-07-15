@@ -51,7 +51,7 @@ class UsuariosModel extends Query{
 
     // Obtener datos 
     public function obtener($id){
-        $sql = "SELECT id_usuario, nombres, apellidos, correo, telefono, direccion, rol FROM usuarios WHERE id_usuario = $id";
+        $sql = "SELECT id_usuario, nombres, apellidos, correo, telefono, direccion, perfil, fecha, clave, rol FROM usuarios WHERE id_usuario = $id";
         $data = $this->consultar($sql);
         return $data;
     }
@@ -70,6 +70,14 @@ class UsuariosModel extends Query{
         $sql = "UPDATE usuarios SET estado = ? WHERE id_usuario = ?";
         $array = array($estado, $id);
         return $this->actualizar($sql, $array);
+    }
+
+    // 
+    public function modelModificarDatos($nombres, $apellidos, $correo, $telefono, $direccion, $clave, $perfil, $idUsuario){
+        $sql = "UPDATE usuarios SET nombres = ?, apellidos = ? , telefono = ?, correo = ?, direccion = ?, clave = ?, perfil = ? WHERE id_usuario = ?";
+        $array = array($nombres, $apellidos, $telefono, $correo, $direccion, $clave, $perfil, $idUsuario);
+        $data = $this->actualizar($sql, $array);
+        return $data;
     }
 }
 ?>

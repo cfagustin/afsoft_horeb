@@ -42,7 +42,7 @@
                 </ul>
             </div>
         </div>
-
+        
         <hr>
         <?php if (!empty($data['caja'])) { ?>
             <nav>
@@ -65,6 +65,7 @@
                                     <th>Monto Final</th>
                                     <th>Total Ventas</th>
                                     <th>Usuario</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -84,11 +85,18 @@
                                     <input class="form-control" type="text" id="monto" name="monto" placeholder="monto">
                                 </div>
                             </div>
-                            <div class="col-md-8">
-                                <div class="form-group">
-                                    <label for="descripcion">Descripción<span class="text-danger">*</span></label>
-                                    <textarea id="descripcion" class="form-control" name="descripcion" row="3" placeholder="Descripción"></textarea>
+                            <div class="col-lg-6 mb-2">
+                                <label for="foto">Tipo Gasto<span class="text-danger">*</label>
+                                <div class="input-group">
+                                    <label class="input-group-text" for="inputGroupSelect01"><i class="fas fa-id-card"></i></label>
+                                    <select class="form-select" id="gasto" name="gasto">
+                                        <option selected value="">Seleccionar</option>
+                                        <?php foreach ($data['tipo_gasto'] as $gasto) { ?>
+                                            <option value="<?php echo $gasto['id_gasto']; ?>"><?php echo $gasto['gasto']; ?></option>
+                                        <?php } ?>
+                                    </select>
                                 </div>
+                                <span id="errorGasto" class="text-danger"></span>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -111,7 +119,7 @@
                             <thead>
                                 <tr>
                                     <th>Monto</th>
-                                    <th>Descrpción</th>
+                                    <th>Tipo Pago</th>
                                     <th>Foto</th>
                                 </tr>
                             </thead>

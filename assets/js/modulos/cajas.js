@@ -3,14 +3,14 @@ const btnAbrirCaja = document.querySelector("#btnAbrirCaja");
 // DATOS DEL FORMULARIO
 const formulario = document.querySelector("#formulario");
 const monto = document.querySelector("#monto");
-const descripcion = document.querySelector("#descripcion");
+const tipo_gasto = document.querySelector("#gasto");
 const btnRegistrarGasto = document.querySelector("#registrarGasto");
 
 let tblGastos, myChart;
 
 document.addEventListener("DOMContentLoaded", function () {
-   // Funcion de boton abrir caja
-   btnAbrirCaja.addEventListener("click", function () {
+  // Funcion de boton abrir caja
+  btnAbrirCaja.addEventListener("click", function () {
     if (monto_inicial.value == "") {
       alertaPersonalizada("warning", "EL MONTO ES REQUERIDO");
     } else {
@@ -53,6 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         { data: "monto_final" },
         { data: "total_ventas" },
         { data: "perfil" },
+        { data: "accion"}
       ],
       language: {
         url: base_url + "assets/js/espanol.json",
@@ -63,78 +64,21 @@ document.addEventListener("DOMContentLoaded", function () {
       order: [[0, "asc"]],
     });
 
-    // Inicializa un editor
-    ClassicEditor.create(document.querySelector("#descripcion"), {
-      toolbar: {
-        items: [
-          "exportPDF",
-          "exportWord",
-          "|",
-          "findAndReplace",
-          "selectAll",
-          "|",
-          "heading",
-          "|",
-          "bold",
-          "italic",
-          "strikethrough",
-          "underline",
-          "code",
-          "subscript",
-          "superscript",
-          "removeFormat",
-          "|",
-          "bulletedList",
-          "numberedList",
-          "todoList",
-          "|",
-          "outdent",
-          "indent",
-          "|",
-          "undo",
-          "redo",
-          "-",
-          "fontSize",
-          "fontFamily",
-          "fontColor",
-          "fontBackgroundColor",
-          "highlight",
-          "|",
-          "alignment",
-          "|",
-          "link",
-          "insertImage",
-          "blockQuote",
-          "insertTable",
-          "mediaEmbed",
-          "codeBlock",
-          "htmlEmbed",
-          "|",
-          "specialCharacters",
-          "horizontalLine",
-          "pageBreak",
-          "|",
-          "textPartLanguage",
-          "|",
-          "sourceEditing",
-        ],
-        shouldNotGroupWhenFull: true,
-      },
-    }).catch((error) => {
-      console.error(error);
-    });
+
 
     // registrar gasto
     formulario.addEventListener("submit", function (e) {
       e.preventDefault();
       if (monto.value == "") {
         alertaPersonalizada("warning", "EL MONTO ES REQUERIDO");
-      } else if (descripcion.value == "") {
-        alertaPersonalizada("warning", "LA DESCRIPCION ES REQUERIDO");
+      } else if (tipo_gasto.value == "") {
+        alertaPersonalizada("warning", "EL TIPO GASTO ES REQUERIDO");
       } else {
         const url = base_url + "Cajas/registrarGasto";
         insertarRegistros(url, this, tblGastos, btnRegistrarGasto, false);
-        movimientos();
+        setTimeout(() =>{
+          window.location.reload();
+        }, 2000)
       }
     });
 
@@ -145,7 +89,7 @@ document.addEventListener("DOMContentLoaded", function () {
         url: base_url + "Cajas/listarGastos",
         dataSrc: "",
       },
-      columns: [{ data: "monto" }, { data: "descripcion" }, { data: "foto" }],
+      columns: [{ data: "monto" }, { data: "gasto" }, { data: "foto" }],
       language: {
         url: base_url + "assets/js/espanol.json",
       },
@@ -230,32 +174,59 @@ function movimientos() {
 
       let html = `
                 <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center">
-                  Monto Inicial <span class="badge bg-primary rounded-pill">${
-                    res.moneda + " " + res.montoInicialDecimal
-                  }</span>
+                  Monto Inicial <span class="badge bg-primary rounded-pill">${res.moneda + " " + res.montoInicialDecimal
+        }</span>
                 </li>
                 <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center">
-                  Ingresos <span class="badge bg-secondary rounded-pill">${
-                    res.moneda + " " + res.ingresosDecimal
-                  }</span>
+                  Ingresos <span class="badge bg-secondary rounded-pill">${res.moneda + " " + res.ingresosDecimal
+        }</span>
                 </li>
                 <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center">
-                  Gastos <span class="badge bg-success rounded-pill">${
-                    res.moneda + " " + res.gastosDecimal
-                  }</span>
+                  Gastos <span class="badge bg-success rounded-pill">${res.moneda + " " + res.gastosDecimal
+        }</span>
                 </li>
                 <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center">
-                  Egresos <span class="badge bg-warning rounded-pill">${
-                    res.moneda + " " + res.egresosDecimal
-                  }</span>
+                  Egresos <span class="badge bg-warning rounded-pill">${res.moneda + " " + res.egresosDecimal
+        }</span>
                 </li>
                 <li class="list-group-item d-flex bg-transparent justify-content-between align-items-center">
-                  Saldo <span class="badge bg-danger rounded-pill">${
-                    res.moneda + " " + res.saldoDecimal
-                  }</span>
+                  Saldo <span class="badge bg-danger rounded-pill">${res.moneda + " " + res.saldoDecimal
+        }</span>
                 </li>
                 `;
       document.querySelector("#listaMovimientos").innerHTML = html;
     }
   };
+}
+
+function cerrarCaja() {
+  Swal.fire({
+    title: 'Esta seguro de cerrar la caja?',
+    text: 'Los movimientos comenzarán desde cero!!!',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#3085d6',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Si, Cerrar!'
+  }).then((result) => {
+    if (result.isConfirmed) {
+      // LLamada al controlador
+      const url = base_url + 'Cajas/cerrarCaja'
+      // Crear instancia del objeto XMLHttpRequest
+      const http = new XMLHttpRequest();
+      // Abrir una conexion de tipo POST - GET
+      http.open('GET', url, true);
+      // Enviar datos al servidor
+      http.send();
+      // Verificar estados
+      http.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200) {
+          const res = JSON.parse(this.responseText);
+          if (res.type == 'success') {
+            window.location.reload();
+          }
+        }
+      }
+    }
+  });
 }
