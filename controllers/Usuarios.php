@@ -14,7 +14,7 @@ class Usuarios extends Controller
         // Iniciar la sesion
         session_start();
         // URLS PRIVADAS: Nos redirecciona al login
-        if(empty($_SESSION['id_usuario'])){
+        if (empty($_SESSION['id_usuario'])) {
             header('Location: ' . BASE_URL);
             exit;
         }
@@ -253,7 +253,7 @@ class Usuarios extends Controller
         $perfil = strClean($_POST['perfil']);
         $claveActual = strClean($_POST['claveActualPerfil']);
         $claveNueva = strClean($_POST['claveNuevaPerfil']);
-/*
+        /*
         $foto = $_FILES['fotoPerfil'];
         $nombreFoto = $foto['name'];
         $tmp = $foto['tmp_name'];
@@ -281,7 +281,7 @@ class Usuarios extends Controller
             $res =  array('msg' => 'LA DIRECCION ES REQUERIDO*', 'type' => 'warning');
         } else if (empty($perfil)) {
             $res =  array('msg' => 'EL PERFIL ES REQUERIDO*', 'type' => 'warning');
-        }else {
+        } else {
             $verificarClave = $this->model->obtener($this->id_usuario);
             if (empty($claveNueva)) {
                 $hash = $verificarClave['clave'];
@@ -344,8 +344,13 @@ class Usuarios extends Controller
         die();
     }
 
-    public function salir(){
+    public function salir()
+    {
         session_destroy();
-        header('Location: '. BASE_URL);
+        header('Location: ' . BASE_URL);
     }
 }
+
+
+
+
