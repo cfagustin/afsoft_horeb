@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 05-02-2023 a las 18:51:10
+-- Tiempo de generación: 21-07-2025 a las 23:01:46
 -- Versión del servidor: 10.4.27-MariaDB
--- Versión de PHP: 7.4.33
+-- Versión de PHP: 8.0.25
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -31,25 +31,36 @@ CREATE TABLE `abonos` (
   `id_abono` int(11) NOT NULL,
   `abono` decimal(18,2) DEFAULT NULL,
   `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `id_credito` int(11) DEFAULT NULL
+  `apertura` int(11) NOT NULL DEFAULT 1,
+  `id_credito` int(11) DEFAULT NULL,
+  `id_usuario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `apartados`
+-- Estructura de tabla para la tabla `abonos_vale`
 --
 
-CREATE TABLE `apartados` (
-  `id_apartado` int(11) NOT NULL,
-  `productos` longtext DEFAULT NULL,
-  `fecha_apartado` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
-  `fecha_retiro` datetime DEFAULT NULL,
+CREATE TABLE `abonos_vale` (
+  `id_abono_vale` int(11) NOT NULL,
   `abono` decimal(18,2) DEFAULT NULL,
-  `total` decimal(18,2) DEFAULT NULL,
-  `color` varchar(15) DEFAULT NULL,
-  `estado` int(11) DEFAULT 1,
-  `id_cliente` int(11) DEFAULT NULL
+  `fecha` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `id_vale` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `acceso`
+--
+
+CREATE TABLE `acceso` (
+  `id_acceso` int(11) NOT NULL,
+  `evento` varchar(30) NOT NULL,
+  `ip` varchar(50) NOT NULL,
+  `detalle` text NOT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -65,6 +76,8 @@ CREATE TABLE `cajas` (
   `fecha_cierre` date DEFAULT NULL,
   `monto_final` decimal(18,2) DEFAULT NULL,
   `total_ventas` int(11) DEFAULT NULL,
+  `egresos` decimal(10,2) DEFAULT NULL,
+  `gastos` decimal(10,2) DEFAULT NULL,
   `estado` int(11) DEFAULT 1,
   `id_usuario` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -114,6 +127,7 @@ CREATE TABLE `compras` (
   `hora` time DEFAULT NULL,
   `serie` varchar(20) DEFAULT NULL,
   `estado` int(11) DEFAULT 1,
+  `apertura` int(11) NOT NULL DEFAULT 1,
   `id_proveedor` int(11) DEFAULT NULL,
   `id_usuario` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -136,6 +150,13 @@ CREATE TABLE `configuraciones` (
   `impuesto` int(11) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `configuraciones`
+--
+
+INSERT INTO `configuraciones` (`id_configuracion`, `nit_empresa`, `nombre_empresa`, `telefono1`, `telefono2`, `correo`, `direccion`, `mensaje`, `impuesto`) VALUES
+(1, '77572084', 'SERVIFIESTA DE ANTIGUA', '77775458', '', 'servifiestaantigua@gmail.com', 'Mazatenango Such.', '<p>Gracias por su Preferencia</p>', 0);
+
 -- --------------------------------------------------------
 
 --
@@ -144,12 +165,20 @@ CREATE TABLE `configuraciones` (
 
 CREATE TABLE `cotizaciones` (
   `id_cotizacion` int(11) NOT NULL,
+  `fecha_evento` date DEFAULT NULL,
+  `hora_evento` time DEFAULT NULL,
   `productos` longtext DEFAULT NULL,
-  `total` decimal(18,2) DEFAULT NULL,
+  `total` decimal(10,2) DEFAULT NULL,
   `fecha` date DEFAULT NULL,
   `hora` time DEFAULT NULL,
-  `validez` int(11) DEFAULT NULL,
-  `id_cliente` int(11) DEFAULT NULL
+  `metodo` varchar(20) NOT NULL,
+  `validez` varchar(25) DEFAULT NULL,
+  `descuento` decimal(10,2) DEFAULT NULL,
+  `serie` longtext NOT NULL,
+  `estado` int(11) DEFAULT 1,
+  `id_cliente` int(11) DEFAULT NULL,
+  `id_evento` int(11) DEFAULT NULL,
+  `id_usuario` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -161,9 +190,25 @@ CREATE TABLE `cotizaciones` (
 CREATE TABLE `creditos` (
   `id_credito` int(11) NOT NULL,
   `monto` decimal(18,2) DEFAULT NULL,
-  `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `fecha` date NOT NULL,
+  `hora` time NOT NULL,
   `estado` int(11) DEFAULT 1,
   `id_venta` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `detalle_reservaciones`
+--
+
+CREATE TABLE `detalle_reservaciones` (
+  `id_detalle` int(11) NOT NULL,
+  `monto` decimal(10,2) NOT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `apertura` int(11) NOT NULL DEFAULT 1,
+  `id_reservacion` int(11) NOT NULL,
+  `id_usuario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -187,8 +232,10 @@ CREATE TABLE `eventos` (
 CREATE TABLE `gastos` (
   `id_gasto` int(11) NOT NULL,
   `monto` decimal(18,2) DEFAULT NULL,
-  `descripcion` text DEFAULT NULL,
+  `foto` varchar(150) DEFAULT NULL,
   `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `apertura` int(11) NOT NULL DEFAULT 1,
+  `tipo_gasto` int(11) DEFAULT NULL,
   `id_usuario` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -200,9 +247,11 @@ CREATE TABLE `gastos` (
 
 CREATE TABLE `inventarios` (
   `id_inventario` int(11) NOT NULL,
-  `entradas` int(11) DEFAULT 0,
-  `fecha` date DEFAULT NULL,
-  `salidas` int(11) DEFAULT 0,
+  `movimiento` varchar(100) DEFAULT NULL,
+  `accion` varchar(20) NOT NULL,
+  `cantidad` int(11) DEFAULT NULL,
+  `stock_actual` int(11) NOT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `id_producto` int(11) DEFAULT NULL,
   `id_usuario` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -262,6 +311,45 @@ CREATE TABLE `proveedores` (
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `reservaciones`
+--
+
+CREATE TABLE `reservaciones` (
+  `id_reservacion` int(11) NOT NULL,
+  `productos` longtext DEFAULT NULL,
+  `fecha_evento` datetime DEFAULT NULL,
+  `fecha_entrega` datetime DEFAULT NULL,
+  `abono` decimal(18,2) DEFAULT NULL,
+  `hora` time DEFAULT NULL,
+  `total` decimal(18,2) DEFAULT NULL,
+  `metodo` varchar(20) DEFAULT NULL,
+  `descuento` decimal(10,2) DEFAULT NULL,
+  `serie` longtext DEFAULT NULL,
+  `lugar` varchar(255) DEFAULT NULL,
+  `observacion` varchar(255) DEFAULT NULL,
+  `color` varchar(15) DEFAULT NULL,
+  `estado` int(11) DEFAULT 1,
+  `id_evento` int(11) DEFAULT NULL,
+  `id_cliente` int(11) DEFAULT NULL,
+  `id_usuario` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `tipo_gasto`
+--
+
+CREATE TABLE `tipo_gasto` (
+  `id_gasto` int(11) NOT NULL,
+  `gasto` varchar(100) DEFAULT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp(),
+  `estado` int(11) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `usuarios`
 --
 
@@ -280,6 +368,29 @@ CREATE TABLE `usuarios` (
   `rol` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`id_usuario`, `nombres`, `apellidos`, `telefono`, `correo`, `direccion`, `perfil`, `clave`, `token`, `fecha`, `estado`, `rol`) VALUES
+(1, 'Carlos Fernando', 'Agustín López', 476501361, 'cfagustin15@gmail.com', 'Cuyotenango Such', 'cfagustin', '$2y$10$GWKfPW5pBnlCsEIUR3jSNOGYAXZqyTDI5goHvGY771efXWcHR.XzW', NULL, '2025-07-15 03:35:49', 1, 1),
+(2, 'Misael', 'Guatzin', 44445555, 'misael@gmail.com', 'Cuyotenango Such', 'mguatzin', '$2y$10$/2cQloOBr4zWdVxkwee2WeEg.K/hUZzD..SdYKnLSvPZcm8AHXW3W', NULL, '2025-07-19 06:14:12', 1, 2);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `vales`
+--
+
+CREATE TABLE `vales` (
+  `id_vale` int(11) NOT NULL,
+  `monto` decimal(18,2) DEFAULT NULL,
+  `fecha` date DEFAULT NULL,
+  `hora` time DEFAULT NULL,
+  `estado` int(11) DEFAULT 1,
+  `id_reservacion` int(11) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- --------------------------------------------------------
 
 --
@@ -292,6 +403,9 @@ CREATE TABLE `ventas` (
   `total` decimal(18,2) DEFAULT NULL,
   `fecha` date DEFAULT NULL,
   `hora` time DEFAULT NULL,
+  `metodo` varchar(10) NOT NULL,
+  `descuento` decimal(10,2) NOT NULL,
+  `serie` longtext NOT NULL,
   `estado` int(11) DEFAULT 1,
   `apertura` int(11) DEFAULT 1,
   `id_cliente` int(11) DEFAULT NULL,
@@ -310,11 +424,17 @@ ALTER TABLE `abonos`
   ADD KEY `fk_creditos` (`id_credito`);
 
 --
--- Indices de la tabla `apartados`
+-- Indices de la tabla `abonos_vale`
 --
-ALTER TABLE `apartados`
-  ADD PRIMARY KEY (`id_apartado`),
-  ADD KEY `fk_cliente` (`id_cliente`);
+ALTER TABLE `abonos_vale`
+  ADD PRIMARY KEY (`id_abono_vale`),
+  ADD KEY `fk_vales` (`id_vale`);
+
+--
+-- Indices de la tabla `acceso`
+--
+ALTER TABLE `acceso`
+  ADD PRIMARY KEY (`id_acceso`);
 
 --
 -- Indices de la tabla `cajas`
@@ -354,7 +474,9 @@ ALTER TABLE `configuraciones`
 --
 ALTER TABLE `cotizaciones`
   ADD PRIMARY KEY (`id_cotizacion`),
-  ADD KEY `fk_clientes` (`id_cliente`);
+  ADD KEY `fk_clientes5` (`id_cliente`),
+  ADD KEY `fk_eventos5` (`id_evento`),
+  ADD KEY `fk_usuarios5` (`id_usuario`);
 
 --
 -- Indices de la tabla `creditos`
@@ -362,6 +484,12 @@ ALTER TABLE `cotizaciones`
 ALTER TABLE `creditos`
   ADD PRIMARY KEY (`id_credito`),
   ADD KEY `fk_ventas` (`id_venta`);
+
+--
+-- Indices de la tabla `detalle_reservaciones`
+--
+ALTER TABLE `detalle_reservaciones`
+  ADD PRIMARY KEY (`id_detalle`);
 
 --
 -- Indices de la tabla `eventos`
@@ -374,7 +502,8 @@ ALTER TABLE `eventos`
 --
 ALTER TABLE `gastos`
   ADD PRIMARY KEY (`id_gasto`),
-  ADD KEY `fk_gastos` (`id_usuario`);
+  ADD KEY `fk_gastos` (`id_usuario`),
+  ADD KEY `fk_tipo_gasto` (`tipo_gasto`);
 
 --
 -- Indices de la tabla `inventarios`
@@ -405,10 +534,32 @@ ALTER TABLE `proveedores`
   ADD PRIMARY KEY (`id_proveedor`);
 
 --
+-- Indices de la tabla `reservaciones`
+--
+ALTER TABLE `reservaciones`
+  ADD PRIMARY KEY (`id_reservacion`),
+  ADD KEY `fk_reservaciones1` (`id_evento`),
+  ADD KEY `fk_reservaciones2` (`id_cliente`),
+  ADD KEY `fk_reservaciones3` (`id_usuario`);
+
+--
+-- Indices de la tabla `tipo_gasto`
+--
+ALTER TABLE `tipo_gasto`
+  ADD PRIMARY KEY (`id_gasto`);
+
+--
 -- Indices de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id_usuario`);
+
+--
+-- Indices de la tabla `vales`
+--
+ALTER TABLE `vales`
+  ADD PRIMARY KEY (`id_vale`),
+  ADD KEY `fk_reservaciones` (`id_reservacion`);
 
 --
 -- Indices de la tabla `ventas`
@@ -429,10 +580,16 @@ ALTER TABLE `abonos`
   MODIFY `id_abono` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT de la tabla `apartados`
+-- AUTO_INCREMENT de la tabla `abonos_vale`
 --
-ALTER TABLE `apartados`
-  MODIFY `id_apartado` int(11) NOT NULL AUTO_INCREMENT;
+ALTER TABLE `abonos_vale`
+  MODIFY `id_abono_vale` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `acceso`
+--
+ALTER TABLE `acceso`
+  MODIFY `id_acceso` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `cajas`
@@ -462,7 +619,7 @@ ALTER TABLE `compras`
 -- AUTO_INCREMENT de la tabla `configuraciones`
 --
 ALTER TABLE `configuraciones`
-  MODIFY `id_configuracion` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_configuracion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `cotizaciones`
@@ -475,6 +632,12 @@ ALTER TABLE `cotizaciones`
 --
 ALTER TABLE `creditos`
   MODIFY `id_credito` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `detalle_reservaciones`
+--
+ALTER TABLE `detalle_reservaciones`
+  MODIFY `id_detalle` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `eventos`
@@ -513,10 +676,28 @@ ALTER TABLE `proveedores`
   MODIFY `id_proveedor` int(11) NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT de la tabla `reservaciones`
+--
+ALTER TABLE `reservaciones`
+  MODIFY `id_reservacion` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `tipo_gasto`
+--
+ALTER TABLE `tipo_gasto`
+  MODIFY `id_gasto` int(11) NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `vales`
+--
+ALTER TABLE `vales`
+  MODIFY `id_vale` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `ventas`
@@ -535,10 +716,10 @@ ALTER TABLE `abonos`
   ADD CONSTRAINT `fk_creditos` FOREIGN KEY (`id_credito`) REFERENCES `creditos` (`id_credito`);
 
 --
--- Filtros para la tabla `apartados`
+-- Filtros para la tabla `abonos_vale`
 --
-ALTER TABLE `apartados`
-  ADD CONSTRAINT `fk_cliente` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id_cliente`);
+ALTER TABLE `abonos_vale`
+  ADD CONSTRAINT `fk_vales` FOREIGN KEY (`id_vale`) REFERENCES `vales` (`id_vale`);
 
 --
 -- Filtros para la tabla `cajas`
@@ -557,7 +738,9 @@ ALTER TABLE `compras`
 -- Filtros para la tabla `cotizaciones`
 --
 ALTER TABLE `cotizaciones`
-  ADD CONSTRAINT `fk_clientes` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id_cliente`);
+  ADD CONSTRAINT `fk_clientes5` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id_cliente`),
+  ADD CONSTRAINT `fk_eventos5` FOREIGN KEY (`id_evento`) REFERENCES `eventos` (`id_evento`),
+  ADD CONSTRAINT `fk_usuarios5` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
 
 --
 -- Filtros para la tabla `creditos`
@@ -569,7 +752,8 @@ ALTER TABLE `creditos`
 -- Filtros para la tabla `gastos`
 --
 ALTER TABLE `gastos`
-  ADD CONSTRAINT `fk_gastos` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
+  ADD CONSTRAINT `fk_gastos` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`),
+  ADD CONSTRAINT `fk_tipo_gasto` FOREIGN KEY (`tipo_gasto`) REFERENCES `tipo_gasto` (`id_gasto`);
 
 --
 -- Filtros para la tabla `inventarios`
@@ -584,6 +768,20 @@ ALTER TABLE `inventarios`
 ALTER TABLE `productos`
   ADD CONSTRAINT `fk_categorias` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`),
   ADD CONSTRAINT `fk_medidas` FOREIGN KEY (`id_medida`) REFERENCES `medidas` (`id_medida`);
+
+--
+-- Filtros para la tabla `reservaciones`
+--
+ALTER TABLE `reservaciones`
+  ADD CONSTRAINT `fk_reservaciones1` FOREIGN KEY (`id_evento`) REFERENCES `eventos` (`id_evento`),
+  ADD CONSTRAINT `fk_reservaciones2` FOREIGN KEY (`id_cliente`) REFERENCES `clientes` (`id_cliente`),
+  ADD CONSTRAINT `fk_reservaciones3` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
+
+--
+-- Filtros para la tabla `vales`
+--
+ALTER TABLE `vales`
+  ADD CONSTRAINT `fk_reservaciones` FOREIGN KEY (`id_reservacion`) REFERENCES `reservaciones` (`id_reservacion`);
 
 --
 -- Filtros para la tabla `ventas`
