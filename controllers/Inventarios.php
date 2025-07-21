@@ -21,6 +21,11 @@ class Inventarios extends Controller
 
     public function index()
     {
+        // validar el acceso a esta ruta 
+        if ($_SESSION['rol'] == 2) {
+            header('Location: ' . BASE_URL . 'admin/permisos');
+            exit;
+        }
         $data['title'] = 'Inventarios';
         $data['script'] = 'inventarios.js';
         $this->instanciaViews->getViews('inventarios', 'index', $data);

@@ -1783,6 +1783,15 @@ a {
 	background-attachment: fixed
 }
 
+.bg-login2 {
+	background-image: url(../images/login-images/fondo-login8.jpg);
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed
+}
+
+
 .bg-forgot {
 	background-image: url(../images/login-images/bg-forgot-password.jpg);
 	background-size: cover;

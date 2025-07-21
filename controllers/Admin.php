@@ -1,5 +1,6 @@
 <?php
 require 'vendor/autoload.php';
+
 use Dompdf\Dompdf;
 use PhpOffice\PhpSpreadsheet\IOFactory;
 // GENERAR LOS ARCHIVO EXCEL 
@@ -34,7 +35,7 @@ class Admin extends Controller
         $data['productos'] = $this->model->getTotales('productos');
         $data['top'] =  $this->model->modelTopProductos(4);
         $data['nuevos'] =  $this->model->modelNuevosProductos(20);
-      
+
         // A traves de la instancia realizamos una llamada a la funcion que nos redireccionara a la vista correspondiente
         // admin :  ruta
         // home  :  nombreVista
@@ -104,9 +105,10 @@ class Admin extends Controller
     }
 
     //
-    public function comparacion($anio){
-        $desde = $anio.'-01-01';
-        $hasta = $anio.'-12-31';
+    public function comparacion($anio)
+    {
+        $desde = $anio . '-01-01';
+        $hasta = $anio . '-12-31';
 
         $data['ventas'] = $this->model->calcularVentasCompras('ventas', $desde, $hasta, $this->id_usuario);
         $data['compras'] = $this->model->calcularVentasCompras('compras', $desde, $hasta, $this->id_usuario);
@@ -118,16 +120,18 @@ class Admin extends Controller
     }
 
 
-    public function topProductos(){
+    public function topProductos()
+    {
         $data =  $this->model->modelTopProductos(4);
         echo json_encode($data);
         die();
     }
 
 
-    public function gastos($anio){
-        $desde = $anio.'-01-01';
-        $hasta = $anio.'-12-31';
+    public function gastos($anio)
+    {
+        $desde = $anio . '-01-01';
+        $hasta = $anio . '-12-31';
 
         $data = $this->model->modelCalcularGastos($desde, $hasta, $this->id_usuario);
         echo json_encode($data);
@@ -135,7 +139,8 @@ class Admin extends Controller
     }
 
 
-    public function minimoProductos(){
+    public function minimoProductos()
+    {
         $data =  $this->model->modelMinimoProductos();
         echo json_encode($data);
         die();
@@ -144,7 +149,8 @@ class Admin extends Controller
 
     /** PDF / EXCEL TOP DE PRODUCTOS */
     //REPORTE TOP PRODUCTOS
-    public function reporteTopProductosPDF(){
+    public function reporteTopProductosPDF()
+    {
         ob_start();
         // Titulo
         $data['title'] = 'Reporte Top Productos';
@@ -154,7 +160,7 @@ class Admin extends Controller
 
         $this->instanciaViews->getViews('reportes', 'reporteTopProductosPDF', $data);
         $html = ob_get_clean();
-         // instantiate and use the dompdf class
+        // instantiate and use the dompdf class
         $dompdf = new Dompdf();
         $options = $dompdf->getOptions();
         $options->set('isJavascriptEnabled', true);
@@ -164,17 +170,17 @@ class Admin extends Controller
 
         // Tamaño del pdf
         $dompdf->setPaper('A4', 'vertical');
-        
+
         // Render the HTML as PDF
         $dompdf->render();
         // Nombre reporte
         $dompdf->stream('ticket.pdf', array('Attachment' => false));
-
     }
 
-    
+
     // REPORTE EN EXCEL TOP PRODUCTOS
-    public function reporteTopProductosEXCEL(){
+    public function reporteTopProductosEXCEL()
+    {
         $spreadsheet = new Spreadsheet();
         $spreadsheet->getProperties()->setCreator($_SESSION['nombre_usuario']);
         $spreadsheet->getProperties()->setTitle("Top Productos");
@@ -200,24 +206,24 @@ class Admin extends Controller
         $hojaActiva->setCellValue('C1', 'Precio Compra');
         $hojaActiva->setCellValue('D1', 'Precio Venta');
         $hojaActiva->setCellValue('E1', 'Categoria');
-        
+
         // Agregar productos a las celdas
         $fila = 2;
         $productos = $this->model->modelTopProductos(20);
         foreach ($productos as $producto) {
-            $hojaActiva->setCellValue('A'.$fila, $producto['descripcion']);
-            $hojaActiva->setCellValue('B'.$fila, $producto['cantidad']);
-            $hojaActiva->setCellValue('C'.$fila, $producto['precio_compra']);
-            $hojaActiva->setCellValue('D'.$fila, $producto['precio_venta']);
-            $hojaActiva->setCellValue('E'.$fila, $producto['categoria']);
+            $hojaActiva->setCellValue('A' . $fila, $producto['descripcion']);
+            $hojaActiva->setCellValue('B' . $fila, $producto['cantidad']);
+            $hojaActiva->setCellValue('C' . $fila, $producto['precio_compra']);
+            $hojaActiva->setCellValue('D' . $fila, $producto['precio_venta']);
+            $hojaActiva->setCellValue('E' . $fila, $producto['categoria']);
             $fila++;
         }
-        
+
         // Otra opcion que se puede utilizar
         //$spreadsheet->getProperties()
         //    ->setCreator($_SESSION['nombre_usuario'])
         //    ->setTitle("Top Productos");
-        
+
         //$activeWorksheet = $spreadsheet->getActiveSheet();
         //$activeWorksheet->setCellValue('A1', 'Hello World !');
 
@@ -230,8 +236,9 @@ class Admin extends Controller
 
 
     /** PDF / EXCEL DE STOCK MINIMO */
-     //REPORTE STOCK MINIMO
-    public function reporteStockMinimoPDF(){
+    //REPORTE STOCK MINIMO
+    public function reporteStockMinimoPDF()
+    {
         ob_start();
         // Titulo
         $data['title'] = 'Reporte Stock Mínimo Productos';
@@ -241,7 +248,7 @@ class Admin extends Controller
 
         $this->instanciaViews->getViews('reportes', 'reporteStockMinimoProdPDF', $data);
         $html = ob_get_clean();
-         // instantiate and use the dompdf class
+        // instantiate and use the dompdf class
         $dompdf = new Dompdf();
         $options = $dompdf->getOptions();
         $options->set('isJavascriptEnabled', true);
@@ -251,17 +258,17 @@ class Admin extends Controller
 
         // Tamaño del pdf
         $dompdf->setPaper('A4', 'vertical');
-        
+
         // Render the HTML as PDF
         $dompdf->render();
         // Nombre reporte
         $dompdf->stream('ticket.pdf', array('Attachment' => false));
-
     }
 
 
     // REPORTE EN EXCEL STOCK MINIMO 
-    public function reporteStockMinimoEXCEL(){
+    public function reporteStockMinimoEXCEL()
+    {
         $spreadsheet = new Spreadsheet();
         $spreadsheet->getProperties()->setCreator($_SESSION['nombre_usuario']);
         $spreadsheet->getProperties()->setTitle("Stock Mínimo de Productos");
@@ -287,24 +294,24 @@ class Admin extends Controller
         $hojaActiva->setCellValue('C1', 'Precio Compra');
         $hojaActiva->setCellValue('D1', 'Precio Venta');
         $hojaActiva->setCellValue('E1', 'Categoria');
-        
+
         // Agregar productos a las celdas
         $fila = 2;
         $productos = $this->model->modelMinimoProductosPDF(5);
         foreach ($productos as $producto) {
-            $hojaActiva->setCellValue('A'.$fila, $producto['descripcion']);
-            $hojaActiva->setCellValue('B'.$fila, $producto['cantidad']);
-            $hojaActiva->setCellValue('C'.$fila, $producto['precio_compra']);
-            $hojaActiva->setCellValue('D'.$fila, $producto['precio_venta']);
-            $hojaActiva->setCellValue('E'.$fila, $producto['categoria']);
+            $hojaActiva->setCellValue('A' . $fila, $producto['descripcion']);
+            $hojaActiva->setCellValue('B' . $fila, $producto['cantidad']);
+            $hojaActiva->setCellValue('C' . $fila, $producto['precio_compra']);
+            $hojaActiva->setCellValue('D' . $fila, $producto['precio_venta']);
+            $hojaActiva->setCellValue('E' . $fila, $producto['categoria']);
             $fila++;
         }
-        
+
         // Otra opcion que se puede utilizar
         //$spreadsheet->getProperties()
         //    ->setCreator($_SESSION['nombre_usuario'])
         //    ->setTitle("Top Productos");
-        
+
         //$activeWorksheet = $spreadsheet->getActiveSheet();
         //$activeWorksheet->setCellValue('A1', 'Hello World !');
 
@@ -320,7 +327,8 @@ class Admin extends Controller
 
 
     // PDF / EXCEL DE LISTADO DE PRODUCTOS NUEVOS 
-    public function reporteNuevosPDF(){
+    public function reporteNuevosPDF()
+    {
         ob_start();
         // Titulo
         $data['title'] = 'Reporte Nuevos Productos';
@@ -330,7 +338,7 @@ class Admin extends Controller
 
         $this->instanciaViews->getViews('reportes', 'reporteNuevosPDF', $data);
         $html = ob_get_clean();
-         // instantiate and use the dompdf class
+        // instantiate and use the dompdf class
         $dompdf = new Dompdf();
         $options = $dompdf->getOptions();
         $options->set('isJavascriptEnabled', true);
@@ -340,16 +348,16 @@ class Admin extends Controller
 
         // Tamaño del pdf
         $dompdf->setPaper('A4', 'vertical');
-        
+
         // Render the HTML as PDF
         $dompdf->render();
         // Nombre reporte
         $dompdf->stream('ticket.pdf', array('Attachment' => false));
-
     }
 
 
-    public function reporteNuevosEXCEL(){
+    public function reporteNuevosEXCEL()
+    {
         $spreadsheet = new Spreadsheet();
         $spreadsheet->getProperties()->setCreator($_SESSION['nombre_usuario']);
         $spreadsheet->getProperties()->setTitle("Nuevos Productos");
@@ -375,24 +383,24 @@ class Admin extends Controller
         $hojaActiva->setCellValue('C1', 'Precio Compra');
         $hojaActiva->setCellValue('D1', 'Precio Venta');
         $hojaActiva->setCellValue('E1', 'Categoria');
-        
+
         // Agregar productos a las celdas
         $fila = 2;
         $productos = $this->model->modelNuevosProductos(20);
         foreach ($productos as $producto) {
-            $hojaActiva->setCellValue('A'.$fila, $producto['descripcion']);
-            $hojaActiva->setCellValue('B'.$fila, $producto['cantidad']);
-            $hojaActiva->setCellValue('C'.$fila, $producto['precio_compra']);
-            $hojaActiva->setCellValue('D'.$fila, $producto['precio_venta']);
-            $hojaActiva->setCellValue('E'.$fila, $producto['categoria']);
+            $hojaActiva->setCellValue('A' . $fila, $producto['descripcion']);
+            $hojaActiva->setCellValue('B' . $fila, $producto['cantidad']);
+            $hojaActiva->setCellValue('C' . $fila, $producto['precio_compra']);
+            $hojaActiva->setCellValue('D' . $fila, $producto['precio_venta']);
+            $hojaActiva->setCellValue('E' . $fila, $producto['categoria']);
             $fila++;
         }
-        
+
         // Otra opcion que se puede utilizar
         //$spreadsheet->getProperties()
         //    ->setCreator($_SESSION['nombre_usuario'])
         //    ->setTitle("Top Productos");
-        
+
         //$activeWorksheet = $spreadsheet->getActiveSheet();
         //$activeWorksheet->setCellValue('A1', 'Hello World !');
 
@@ -403,4 +411,9 @@ class Admin extends Controller
         $writer->save('php://output');
     }
 
+    public function permisos()
+    {
+        $data['title'] = 'Permisos';
+        $this->instanciaViews->getViews('admin', 'permisos', $data);
+    }
 }

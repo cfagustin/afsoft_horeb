@@ -79,5 +79,12 @@ class UsuariosModel extends Query{
         $data = $this->actualizar($sql, $array);
         return $data;
     }
+
+     // registra Acceso LOGS
+    public function registrarAcceso($evento, $ip, $detalle) {
+        $sql = "INSERT INTO acceso (evento, ip, detalle) VALUES(?, ?, ?)";
+        $array = array($evento, $ip, $detalle);
+        return $this->insertar($sql, $array);
+    }
 }
 ?>

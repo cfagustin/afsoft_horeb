@@ -23,7 +23,7 @@
 	<title><?php echo TITLE . ' - ' .$data['title']; ?></title>
 </head>
 
-<body class="bg-login">
+<body class="bg-login2">
 	<!--wrapper-->
 	<div class="wrapper">
 		<div class="section-authentication-signin d-flex align-items-center justify-content-center my-5 my-lg-0">
@@ -39,7 +39,7 @@
 							<div class="card-body">
 								<div class="border p-4 rounded">
 									<div class="text-center">
-										<h3 class="">Iniciar Sesión</h3>
+										<h3 class="">Ingresa tus Datos</h3>
 									</div>
 									
 									
@@ -47,23 +47,23 @@
 										<form class="row g-3" id="formulario" method="POST" autocomplete="off">
 										<div class="col-12">
 												<label for="usuario" class="form-label">Usuario</label>
-												<input type="text" class="form-control" id="usuario" name="usuario" placeholder="usuario">
+												<input type="text" class="form-control" id="usuario" name="usuario" placeholder="Ingresa tú usuario">
 												<span id="errorUsuario" class="text-danger"></span>
 											</div>
 											<div class="col-12">
 												<label for="clave" class="form-label">Conrtaseña</label>
 												<div class="input-group" id="show_hide_password">
-													<input type="password" class="form-control border-end-0" id="clave" name="clave" placeholder="Contraseña"> <a href="javascript:;" class="input-group-text bg-transparent"><i class='bx bx-hide'></i></a>
+													<input type="password" class="form-control border-end-0" id="clave" name="clave" placeholder="Ingresa tú Contraseña"> <a href="javascript:;" class="input-group-text bg-transparent"><i class='bx bx-hide'></i></a>
 												</div>
 												<span id="errorClave" class="text-danger"></span>
 											</div>
 											
-											<div class="col-md-12 text-end">	<a href="authentication-forgot-password.html">Olvidaste tú contraseña ?</a>
+											<div class="col-md-12 text-end"><a href="authentication-forgot-password.html">Olvidaste tú contraseña ?</a>
 											</div>
 											<div class="col-12">
 												<div class="d-grid">
 													<!--Llama al archivo assets/js//modulos/login.js para validar el acceso-->
-													<button type="submit" class="btn btn-primary"><i class="bx bxs-lock-open"></i>Ingresar</button>
+													<button type="submit" class="btn btn-dark"><i class="bx bxs-lock-open"></i>Ingresar</button>
 												</div>
 											</div>
 										</form>

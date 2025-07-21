@@ -49,25 +49,30 @@
             <!--navigation-->
             <ul class="metismenu" id="menu">
                 <li>
-                    <a href="<?php echo BASE_URL .'admin';?>">
+                    <a href="<?php echo BASE_URL . 'admin'; ?>">
                         <div class="parent-icon"><i class='fas fa-home'></i>
                         </div>
                         <div class="menu-title">Dashboard</div>
                     </a>
                 </li>
-                <li>
-                    <a href="javascript:;" class="has-arrow">
-                        <div class="parent-icon"><i class="fa-solid fa-gears"></i>
-                        </div>
-                        <div class="menu-title">Administracion</div>
-                    </a>
-                    <ul>
-                        <li> <a href="<?php echo BASE_URL.'Admin/configuracion'; ?>"><i class="bx bx-right-arrow-alt"></i>Configuracion</a>
-                        </li>
-                        <li> <a href="<?php echo BASE_URL.'usuarios'; ?>"><i class="bx bx-right-arrow-alt"></i>Usuarios</a>
-                        </li>
-                    </ul>
-                </li>
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="javascript:;" class="has-arrow">
+                            <div class="parent-icon"><i class="fa-solid fa-gears"></i>
+                            </div>
+                            <div class="menu-title">Administracion</div>
+                        </a>
+                        <ul>
+                            <li> <a href="<?php echo BASE_URL . 'Admin/configuracion'; ?>"><i class="bx bx-right-arrow-alt"></i>Configuracion</a>
+                            </li>
+                            <li> <a href="<?php echo BASE_URL . 'usuarios'; ?>"><i class="bx bx-right-arrow-alt"></i>Usuarios</a>
+                            </li>
+                        </ul>
+                    </li>
+                <?php } ?>
+
                 <li>
                     <a href="javascript:;" class="has-arrow">
                         <div class="parent-icon"><i class="fas fa-list"></i>
@@ -75,89 +80,112 @@
                         <div class="menu-title">Mantenimiento</div>
                     </a>
                     <ul>
-                        <li> <a href="<?php echo BASE_URL.'categorias'; ?>"><i class="bx bx-right-arrow-alt"></i>Categorias</a>
+                        <li> <a href="<?php echo BASE_URL . 'categorias'; ?>"><i class="bx bx-right-arrow-alt"></i>Categorias</a>
                         </li>
-                        <li> <a href="<?php echo BASE_URL.'eventos'; ?>"><i class="bx bx-right-arrow-alt"></i>Eventos</a>
+                        <li> <a href="<?php echo BASE_URL . 'eventos'; ?>"><i class="bx bx-right-arrow-alt"></i>Eventos</a>
                         </li>
-                        <li> <a href="<?php echo BASE_URL.'medidas'; ?>"><i class="bx bx-right-arrow-alt"></i>Medidas</a>
+                        <li> <a href="<?php echo BASE_URL . 'medidas'; ?>"><i class="bx bx-right-arrow-alt"></i>Medidas</a>
                         </li>
-                        <li> <a href="<?php echo BASE_URL.'productos';?>"><i class="bx bx-right-arrow-alt"></i>Productos</a>
+                        <li> <a href="<?php echo BASE_URL . 'productos'; ?>"><i class="bx bx-right-arrow-alt"></i>Productos</a>
                         </li>
-                        <li> <a href="<?php echo BASE_URL.'gastos';?>"><i class="bx bx-right-arrow-alt"></i>Tipo Gastos</a>
+                        <li> <a href="<?php echo BASE_URL . 'gastos'; ?>"><i class="bx bx-right-arrow-alt"></i>Tipo Gastos</a>
                         </li>
                     </ul>
                 </li>
-                <!--<li class="menu-label">UI Elements</li>-->
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="<?php echo BASE_URL . 'proveedores'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-user"></i>
+                            </div>
+                            <div class="menu-title">Proveedores</div>
+                        </a>
+                    </li>
+                <?php } ?>
+
                 <li>
-                    <a href="<?php  echo BASE_URL.'proveedores';?>">
-                        <div class="parent-icon"><i class="fa-solid fa-user"></i>
-                        </div>
-                        <div class="menu-title">Proveedores</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="<?php echo BASE_URL.'clientes';?>">
+                    <a href="<?php echo BASE_URL . 'clientes'; ?>">
                         <div class="parent-icon"><i class="fa-solid fa-users"></i>
                         </div>
                         <div class="menu-title">Clientes</div>
                     </a>
                 </li>
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="<?php echo BASE_URL . 'cajas'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-box-tissue"></i>
+                            </div>
+                            <div class="menu-title">Cajas</div>
+                        </a>
+                    </li>
+                <?php } ?>
+
+
                 <li>
-                    <a href="<?php echo BASE_URL.'cajas';?>">
-                        <div class="parent-icon"><i class="fa-solid fa-box-tissue"></i>
-                        </div>
-                        <div class="menu-title">Cajas</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="<?php echo BASE_URL.'compras';?>">
+                    <a href="<?php echo BASE_URL . 'compras'; ?>">
                         <div class="parent-icon"><i class="fa-solid fa-truck"></i>
                         </div>
                         <div class="menu-title">Compras</div>
                     </a>
                 </li>
+
+
                 <li>
-                    <a href="<?php echo BASE_URL.'ventas';?> ">
+                    <a href="<?php echo BASE_URL . 'ventas'; ?> ">
                         <div class="parent-icon"><i class="fa-solid fa-sack-dollar"></i>
                         </div>
                         <div class="menu-title">Ventas</div>
                     </a>
                 </li>
                 <li>
-                    <a href="<?php echo BASE_URL.'creditos'; ?> ">
+                    <a href="<?php echo BASE_URL . 'creditos'; ?> ">
                         <div class="parent-icon"><i class="fa-solid fa-credit-card"></i>
                         </div>
                         <div class="menu-title">Creditos-Ventas</div>
                     </a>
                 </li>
                 <li>
-                    <a href="<?php echo BASE_URL.'cotizaciones'; ?>">
+                    <a href="<?php echo BASE_URL . 'cotizaciones'; ?>">
                         <div class="parent-icon"><i class="fa-solid fa-clipboard-list"></i>
                         </div>
                         <div class="menu-title">Cotizaciones</div>
                     </a>
                 </li>
-                <li>
-                    <a href="<?php echo BASE_URL.'reservaciones'; ?>">
-                        <div class="parent-icon"><i class="fa-solid fa-people-arrows"></i>
-                        </div>
-                        <div class="menu-title">Reservaciones</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="<?php echo BASE_URL.'abonos'; ?>">
-                        <div class="parent-icon"><i class="fa-solid fa-credit-card"></i>
-                        </div>
-                        <div class="menu-title">Vales-Reserva</div>
-                    </a>
-                </li>
-                <li>
-                    <a href="<?php echo BASE_URL.'inventarios'; ?>">
-                        <div class="parent-icon"><i class="fa-solid fa-truck-ramp-box"></i>
-                        </div>
-                        <div class="menu-title">Inventario / Kardex</div>
-                    </a>
-                </li>
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="<?php echo BASE_URL . 'reservaciones'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-people-arrows"></i>
+                            </div>
+                            <div class="menu-title">Reservaciones</div>
+                        </a>
+                    </li>
+                <?php } ?>
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="<?php echo BASE_URL . 'abonos'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-credit-card"></i>
+                            </div>
+                            <div class="menu-title">Vales-Reserva</div>
+                        </a>
+                    </li>
+                <?php } ?>
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
+                    <li>
+                        <a href="<?php echo BASE_URL . 'inventarios'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-truck-ramp-box"></i>
+                            </div>
+                            <div class="menu-title">Inventario / Kardex</div>
+                        </a>
+                    </li>
+                <?php } ?>
             </ul>
             <!--end navigation-->
         </div>
@@ -178,7 +206,7 @@
                             <img src="<?php echo BASE_URL; ?>assets/images/avatars/avatar-4.png" class="user-img" alt="user avatar">
                             <div class="user-info ps-3">
                                 <!--OBTENER LA SESION-->
-                                <p class="user-name mb-0"><?php echo $_SESSION['nombre_usuario'].' '.$_SESSION['apellido_usuario']?></p>
+                                <p class="user-name mb-0"><?php echo $_SESSION['nombre_usuario'] . ' ' . $_SESSION['apellido_usuario'] ?></p>
                                 <p class="designattion mb-0"><?php echo $_SESSION['perfil'] ?></p>
                             </div>
                         </a>

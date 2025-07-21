@@ -124,6 +124,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const url = base_url + 'Productos/registrar';
             // Llamar a la funcion que esta en la ruta assets/js/funciones.js
             insertarRegistros(url, this, tblProductos, boton, false);
+            limpiarCampos();
         }
     })
 });
@@ -202,4 +203,5 @@ function limpiarCampos(){
     formulario.reset();
     producto.focus();
     foto.value = '';
+    eliminarImg();
 }

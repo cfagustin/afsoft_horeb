@@ -2,6 +2,9 @@
 
 
 // Heredar de la clase Controller
+
+use FontLib\Table\Type\head;
+
 class Usuarios extends Controller
 {
     private $id_usuario;
@@ -24,6 +27,11 @@ class Usuarios extends Controller
 
     public function index()
     {
+        // validar el acceso a esta ruta 
+        if ($_SESSION['rol'] == 2) {
+            header('Location: ' . BASE_URL . 'admin/permisos');
+            exit;
+        }
         // Agregar titulo en la pestaña de la pagina
         $data['title'] = 'Usuarios';
         $data['script'] = 'usuarios.js';
@@ -346,11 +354,20 @@ class Usuarios extends Controller
 
     public function salir()
     {
-        session_destroy();
-        header('Location: ' . BASE_URL);
+        // registra Acceso LOGS
+        $evento = 'Cerrar Sesion';
+        $ip = $_SERVER['REMOTE_ADDR'];
+        $detalle  = $_SERVER['HTTP_USER_AGENT'];
+        $acceso = $this->model->registrarAcceso($evento, $ip, $detalle);
+        if ($acceso > 0) {
+            session_destroy();
+            header('Location: ' . BASE_URL);
+        }
+    }
+
+
+    public function permisos(){
+        $data['title'] = 'Permisos';
+        $this->instanciaViews->getViews('admin', 'permisos', $data);
     }
 }
-
-
-
-

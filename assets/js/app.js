@@ -54,28 +54,40 @@ $(function() {
 			$(".switcher-wrapper").removeClass("switcher-toggled")
 		}), $("#lightmode").on("click", function() {
 			$("html").attr("class", "light-theme")
+			saveBackround();
 		}), $("#darkmode").on("click", function() {
 			$("html").attr("class", "dark-theme")
+			saveBackround();
 		}), $("#semidark").on("click", function() {
 			$("html").attr("class", "semi-dark")
+			saveBackround();
 		}), $("#minimaltheme").on("click", function() {
 			$("html").attr("class", "minimal-theme")
+			saveBackround();
 		}), $("#headercolor1").on("click", function() {
 			$("html").addClass("color-header headercolor1"), $("html").removeClass("headercolor2 headercolor3 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor2").on("click", function() {
 			$("html").addClass("color-header headercolor2"), $("html").removeClass("headercolor1 headercolor3 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor3").on("click", function() {
 			$("html").addClass("color-header headercolor3"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor4").on("click", function() {
 			$("html").addClass("color-header headercolor4"), $("html").removeClass("headercolor1 headercolor2 headercolor3 headercolor5 headercolor6 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor5").on("click", function() {
 			$("html").addClass("color-header headercolor5"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor3 headercolor6 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor6").on("click", function() {
 			$("html").addClass("color-header headercolor6"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor3 headercolor7 headercolor8")
+			saveBackround();
 		}), $("#headercolor7").on("click", function() {
 			$("html").addClass("color-header headercolor7"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor3 headercolor8")
+			saveBackround();
 		}), $("#headercolor8").on("click", function() {
 			$("html").addClass("color-header headercolor8"), $("html").removeClass("headercolor1 headercolor2 headercolor4 headercolor5 headercolor6 headercolor7 headercolor3")
+			saveBackround();
 		})
 		
 	// sidebar colors 
@@ -90,33 +102,53 @@ $(function() {
 
 	function theme1() {
 		$('html').attr('class', 'color-sidebar sidebarcolor1');
+		saveBackround();
 	}
 
 	function theme2() {
 		$('html').attr('class', 'color-sidebar sidebarcolor2');
+		saveBackround();
 	}
 
 	function theme3() {
 		$('html').attr('class', 'color-sidebar sidebarcolor3');
+		saveBackround();
 	}
 
 	function theme4() {
 		$('html').attr('class', 'color-sidebar sidebarcolor4');
+		saveBackround();
 	}
 
 	function theme5() {
 		$('html').attr('class', 'color-sidebar sidebarcolor5');
+		saveBackround();
 	}
 
 	function theme6() {
 		$('html').attr('class', 'color-sidebar sidebarcolor6');
+		saveBackround();
 	}
 
 	function theme7() {
 		$('html').attr('class', 'color-sidebar sidebarcolor7');
+		saveBackround();
 	}
 
 	function theme8() {
 		$('html').attr('class', 'color-sidebar sidebarcolor8');
+		saveBackround();
+	}
+
+	// TEMA DE COLORES
+	function saveBackround(){
+		const color = document.querySelector('html').getAttribute('class');
+		console.log(color);
+		localStorage.setItem('color-theme', color);
+	}
+
+	if(localStorage.getItem('color-theme') != null){
+		const bg = localStorage.getItem('color-theme');
+		$('html').attr('class', bg);
 	}
 });
