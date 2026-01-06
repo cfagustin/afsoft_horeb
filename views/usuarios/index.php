@@ -101,6 +101,7 @@
                                     <option selected value="">Seleccionar</option>
                                     <option value="1">Administrador</option>
                                     <option value="2">Vendedor</option>
+                                    <option value="3">Consultas</option>
                                 </select>
                             </div>
                             <span id="errorRol" class="text-danger"></span>

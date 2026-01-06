@@ -467,7 +467,7 @@ function generarPDF(idReservacion) {
       showDenyButton: true,
       showCancelButton: true,
       confirmButtonText: "Ticket",
-      denyButtonText: "Factura",
+      denyButtonText: "Reservación",
     }).then((result) => {
       /* Read more about isConfirmed, isDenied below */
       if (result.isConfirmed) {

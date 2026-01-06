@@ -6,7 +6,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<!--favicon-->
-	<link rel="icon" href="<?php echo BASE_URL;?>assets/images/favicon-32x32.png" type="image/png" />
+	<link rel="icon" href="<?php echo BASE_URL;?>assets/images/logo_horeb2.jpg" type="image/png" width="96" height="96" style="border-radius: 10%; background-color: transparent; object-fit: cover;"/>
 	<!--plugins-->
 	<link href="<?php echo BASE_URL;?>assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
 	<link href="<?php echo BASE_URL;?>assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
@@ -51,7 +51,7 @@
 												<span id="errorUsuario" class="text-danger"></span>
 											</div>
 											<div class="col-12">
-												<label for="clave" class="form-label">Conrtaseña</label>
+												<label for="clave" class="form-label">Contraseña</label>
 												<div class="input-group" id="show_hide_password">
 													<input type="password" class="form-control border-end-0" id="clave" name="clave" placeholder="Ingresa tú Contraseña"> <a href="javascript:;" class="input-group-text bg-transparent"><i class='bx bx-hide'></i></a>
 												</div>

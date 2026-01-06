@@ -147,10 +147,6 @@ class Cajas extends Controller
         $consultaCompra = $this->model->getCompras($this->id_usuario);
         $compras = ($consultaCompra['total'] != null) ? $consultaCompra['total'] : 0;
 
-        // RESERVACIONES
-        $consultaReservacion = $this->model->getReservaciones($this->id_usuario);
-        $reservaciones = ($consultaReservacion['total'] != null) ? $consultaReservacion['total'] : 0;
-
         // GASTOS
         $consultaGastos = $this->model->getTotalGastos($this->id_usuario);
         $gastos = ($consultaGastos['total'] != null) ? $consultaGastos['total'] : 0;
@@ -165,7 +161,7 @@ class Cajas extends Controller
         // Egresos
         $data['egresos'] = number_format($compras + $gastos, 2, '.', '');
         // Ingresos
-        $data['ingresos'] = number_format(($ventas + $reservaciones + $abonos) - $descuentos, 2, '.', '');
+        $data['ingresos'] = number_format(($ventas +  $abonos) - $descuentos, 2, '.', '');
         // Monto Inicial
         $data['montoInicial'] = (!empty($montoInicial['monto_inicial'])) ? number_format($montoInicial['monto_inicial'], 2, '.', '') : 0;
         // Gastos
@@ -236,7 +232,6 @@ class Cajas extends Controller
             $this->model->actualizarApertura('gastos', $this->id_usuario);
             $this->model->actualizarApertura('ventas', $this->id_usuario);
             $this->model->actualizarApertura('abonos', $this->id_usuario);
-            $this->model->actualizarApertura('detalle_reservaciones', $this->id_usuario);
             $res = array('msg' => 'CAJA CERRADA', 'type' => 'success');
         }else{
             $res = array('msg' => 'ERROR AL CERRAR CAJA', 'type' => 'error');

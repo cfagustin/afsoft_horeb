@@ -12,18 +12,18 @@
     <table id="datos-empresa">
         <tr>
             <td class="logo">
-                <img src="<?php echo BASE_URL .'assets/images/logoEmpresa.png' ?>" alt="">
+                <img src="<?php echo BASE_URL .'assets/images/logo_horeb2.jpg' ?>" alt=""  width="96" height="96" style="border-radius: 10%; background-color: transparent; object-fit: cover;">
             </td>
             <td class="info-empresa">
-                <p><?php echo $data['empresa']['nombre_empresa'] ?></p>
+                <h3><strong> <?php echo $data['empresa']['nombre_empresa'] ?></strong> </h3>
                 <p><strong>Nit: </strong><?php echo $data['empresa']['nit_empresa'] ?></p>
-                <p><strong>Telefono: </strong><?php echo $data['empresa']['telefono1'] ?></p>
-                <p><strong>Dirección: </strong><?php echo $data['empresa']['direccion'] ?></p>
+                <p><strong>Telefono: </strong> <?php echo $data['empresa']['telefono1'] ?></p>
+                <p><strong>Dirección: </strong> <?php echo $data['empresa']['direccion'] ?></p>
             </td>
             <td class="info-venta">
                 <div class="container-factura">
                     <span class="factura">INVENTARIO</span>
-                    <p>Fecha y Hora: <?php echo date('d-m-Y H:i:s')?></p>
+                    <p><strong>Fecha y Hora: </strong><?php echo date('d-m-Y H:i:s')?></p>
                 </div>
             </td>
         </tr>

@@ -13,11 +13,11 @@ table{
 }
 
 .logo, image{
-    width: 45%;
+    width: 15%;
 }
 
 .info-empresa{
-    text-align: center;
+    text-align: left;
 }
 
 .info-compra{
@@ -28,7 +28,7 @@ table{
 .factura{
     font-size: 14px;
     display: block;
-    background-color: cornflowerblue;;
+    background-color: #fb4404;
     font-weight: bold;
     text-align: center;
     padding: 3px;
@@ -52,7 +52,7 @@ table{
 }
 
 #container-proveedor{
-    background-color: cornflowerblue;
+    background-color: white;
     font-size: 14px;
     padding: 15px;
     border-radius: 10px;
@@ -80,7 +80,7 @@ table, th, td{
 }
 
 #container-producto thead th{
-    background-color: cornflowerblue;
+    background-color: #fb4404;
     font-size: 14px;
     padding: 5px;
 }

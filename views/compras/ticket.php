@@ -9,11 +9,13 @@
 </head>
 <body>
     <!--DATOS DE LA EMPRESA-->
-    <img src="<?php echo BASE_URL .'assets/images/logoEmpresa.png' ?>" alt="">
+    <img src="<?php echo BASE_URL .'assets/images/logo_horeb2.jpg' ?>" alt="" width="72" height="52" style="border-radius: 10%; background-color: transparent; object-fit: cover;">
     <div class="datos-empresa">
-        <p><?php echo $data['empresa']['nombre_empresa'] ?></p>
-        <p><?php echo $data['empresa']['telefono1'] ?></p>
+        <h5><strong><?php echo $data['empresa']['nombre_empresa'] ?></strong></h5>
+        <h5><strong>Nit: </strong><?php echo $data['empresa']['nit_empresa'] ?></h5>
+        <h5><strong>Tel: </strong><?php echo $data['empresa']['telefono1'] ?></h5>
         <p><?php echo $data['empresa']['direccion'] ?></p>
+        <p>N° #: <strong><?php echo $data['compra']['serie'] ?> </strong></p>
     </div>
     
     <h5 class="title">Datos del Proveedor</h5>

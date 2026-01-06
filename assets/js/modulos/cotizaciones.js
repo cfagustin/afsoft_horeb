@@ -4,12 +4,9 @@ const tblNuevaCotizacion = document.querySelector('#tblNuevaCotizacion tbody');
 const nit = document.querySelector("#nit");
 const direccion = document.querySelector("#direccion");
 const idCliente = document.querySelector("#idCliente");
-const fecha_evento = document.querySelector('#fecha_evento');
-const hora_evento = document.querySelector('#hora_evento');
 const metodo = document.querySelector('#metodo');
 const descuento = document.querySelector('#descuento');
 const validez = document.querySelector('#validez');
-const evento = document.querySelector('#evento');
 
 
 // se ejecuta por default
@@ -21,14 +18,11 @@ document.addEventListener('DOMContentLoaded', function () {
             dataSrc: ''
         },
         columns: [
-            { data: 'fecha_evento' },
-            { data: 'hora_evento' },
-            { data: 'total'},
-            { data: 'nit'},
-            { data: 'nombre'},
-            { data: 'evento' },
+            { data: 'total' },
+            { data: 'nit' },
+            { data: 'nombre' },
             { data: 'serie' },
-            { data: 'metodo'},
+            { data: 'metodo' },
             { data: 'acciones' }
         ],
         language: {
@@ -37,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
         dom,
         buttons,
         responsive: true,
-        order: [[6, 'ASC']]
+        order: [[5, 'ASC']]
     });
 
     //cargar productos del localstorage
@@ -76,12 +70,6 @@ document.addEventListener('DOMContentLoaded', function () {
             alertaPersonalizada('warning', 'NO HAY PRODUCTOS EN LA COTIZACIÓN');
             return;
             // Validar campos del proveedor
-        } else if (fecha_evento.value == '') {
-            alertaPersonalizada('warning', 'FECHA EVENTO REQUERIDO');
-            return;
-        } else if (hora_evento.value == '') {
-            alertaPersonalizada('warning', 'HORA EVENTO REQUERIDO');
-            return;
         } else if (idCliente.value == '' && nit.value == '' && direccion.value == '') {
             // alerta
             alertaPersonalizada('warning', 'DATOS CLIENTE REQUERIDO');
@@ -90,10 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
             alertaPersonalizada('warning', 'EL TIPO PAGO REQUERIDO');
             return;
         } else if (validez.value == '') {
-                alertaPersonalizada('warning', 'LA VALIDEZ REQUERIDO');
-                return;
-        } else if (evento.value == '') {
-            alertaPersonalizada('warning', 'EVENTO REQUERIDO');
+            alertaPersonalizada('warning', 'LA VALIDEZ REQUERIDO');
             return;
         } else {
             // Realizar peticion al servidor
@@ -104,14 +89,11 @@ document.addEventListener('DOMContentLoaded', function () {
             http.open('POST', url, true);
             // Enviar datos al servidor | Enviando los productos que se tiene en el localStorage al controlador ventas.php
             http.send(JSON.stringify({
-                fecha_evento: fecha_evento.value,
-                hora_evento: hora_evento.value,
                 productos: listarCarrito,
                 idCliente: idCliente.value,
                 metodo: metodo.value,
                 descuento: descuento.value,
-                validez: validez.value,
-                evento: evento.value
+                validez: validez.value
             }));
             // Verificar estados
             http.onreadystatechange = function () {
@@ -129,21 +111,21 @@ document.addEventListener('DOMContentLoaded', function () {
                                 showDenyButton: true,
                                 showCancelButton: true,
                                 confirmButtonText: 'Ticket',
-                                denyButtonText: 'Factura',
-                              }).then((result) => {
+                                denyButtonText: 'Cotización',
+                            }).then((result) => {
                                 /* Read more about isConfirmed, isDenied below */
                                 if (result.isConfirmed) {
-                                  // TICKET
-                                  const ruta = base_url + 'ventas/reporte/ticket/'+res.ventaID;
-                                  window.open(ruta, '_blank');
+                                    // TICKET
+                                    const ruta = base_url + 'cotizaciones/reporte/ticket/' + res.ventaID;
+                                    window.open(ruta, '_blank');
                                 } else if (result.isDenied) {
-                                  // FACTURA
-                                  const ruta = base_url + 'ventas/reporte/factura/'+res.ventaID;
-                                  window.open(ruta, '_blank');
+                                    // FACTURA
+                                    const ruta = base_url + 'cotizaciones/reporte/factura/' + res.ventaID;
+                                    window.open(ruta, '_blank');
                                 }
-                                 // Recarga la pagina
+                                // Recarga la pagina
                                 window.location.reload();
-                              })
+                            })
                             //window.open(ruta, '_blank');
                         }, 2000);
                     }
@@ -206,31 +188,31 @@ function mostrarProductos() {
 
 
 // Ver reporte venta
-function verReporte($idCotizacion){
+function verReporte($idCotizacion) {
     Swal.fire({
         title: 'Que tipo de Reporte deseas Generar?',
         showDenyButton: true,
         showCancelButton: true,
         confirmButtonText: 'Ticket',
         denyButtonText: 'Cotización',
-      }).then((result) => {
+    }).then((result) => {
         /* Read more about isConfirmed, isDenied below */
         if (result.isConfirmed) {
-          // TICKET
-          const ruta = base_url + 'cotizaciones/reporte/ticket/'+ $idCotizacion;
-          window.open(ruta, '_blank');
+            // TICKET
+            const ruta = base_url + 'cotizaciones/reporte/ticket/' + $idCotizacion;
+            window.open(ruta, '_blank');
         } else if (result.isDenied) {
-          // FACTURA
-          const ruta = base_url + 'cotizaciones/reporte/factura/'+ $idCotizacion;
-          window.open(ruta, '_blank');
+            // FACTURA
+            const ruta = base_url + 'cotizaciones/reporte/factura/' + $idCotizacion;
+            window.open(ruta, '_blank');
         }
-      })
+    })
 }
 
 
 
 //Anular cotizacion
-function anularCotizacion($idCotizacion){
+function anularCotizacion($idCotizacion) {
     Swal.fire({
         title: 'Esta seguro de anular la Cotizacion?',
         text: "",
@@ -239,9 +221,9 @@ function anularCotizacion($idCotizacion){
         confirmButtonColor: '#3085d6',
         cancelButtonColor: '#d33',
         confirmButtonText: 'Si, Anular!'
-      }).then((result) => {
-        if (result.isConfirmed){
-            const url = base_url + 'Cotizaciones/anular/'+$idCotizacion;
+    }).then((result) => {
+        if (result.isConfirmed) {
+            const url = base_url + 'Cotizaciones/anular/' + $idCotizacion;
             // Crear instancia del objeto XMLHttpRequest
             const http = new XMLHttpRequest();
             // Abrir una conexion de tipo POST - GET
@@ -259,5 +241,5 @@ function anularCotizacion($idCotizacion){
                 }
             }
         }
-      })
+    })
 }

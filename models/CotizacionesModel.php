@@ -26,10 +26,9 @@ class CotizacionesModel extends Query
 
      // Buscar por serie la cotizacion
      public function buscarPorCotizacion($valor){
-        $sql = "SELECT a.id_cotizacion, a.serie, b.id_cliente, b.nombre, b.nit, b.direccion, a.fecha_evento, a.hora_evento, a.productos, a.total, a.metodo, a.descuento, c.id_evento, c.evento
+        $sql = "SELECT a.id_cotizacion, a.serie, b.id_cliente, b.nombre, b.nit, b.direccion, a.productos, a.total, a.metodo, a.descuento
                 FROM cotizaciones a
                 INNER JOIN clientes b ON b.id_cliente = a.id_cliente
-                INNER JOIN eventos  c ON c.id_evento = a.id_evento
                 WHERE a.serie LIKE '%".$valor."%' AND a.estado = 1 LIMIT 10";
         return $this->consultarTodos($sql);
     }
@@ -43,7 +42,7 @@ class CotizacionesModel extends Query
      }
 
     // INSERTAR VENTA
-    public function registrarCotizacion($fechaEvento, $horaEvento, $datosProductos, $total, $fecha, $hora, $metodo, $validez, $descuento, $idCliente, $idEvento, $idUsuario)
+    public function registrarCotizacion($datosProductos, $total, $fecha, $hora, $metodo, $validez, $descuento, $idCliente, $idUsuario)
     {
         // Obtener el id_venta maximo previo a insertar la venta
         $query  = "SELECT MAX(id_cotizacion) as id_cotizacion FROM cotizaciones";
@@ -53,10 +52,10 @@ class CotizacionesModel extends Query
         $resultSerie = ($result['id_cotizacion'] == null) ?  1  : $result['id_cotizacion'] + 1;
         //$serie =$this->generateSerie($resultSerie, 1, 10);
 
-        $sql = "INSERT INTO cotizaciones (fecha_evento, hora_evento, productos, total, fecha, hora, metodo, validez, descuento, serie, id_cliente, id_evento, id_usuario)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        $sql = "INSERT INTO cotizaciones (productos, total, fecha, hora, metodo, validez, descuento, serie, id_cliente, id_usuario)
+        VALUES (?,?,?,?,?,?,?,?,?,?)";
 
-        $array = array($fechaEvento, $horaEvento, $datosProductos, $total, $fecha, $hora, $metodo, $validez, $descuento, $this->generateSerie($resultSerie, 1, 10), $idCliente, $idEvento, $idUsuario);
+        $array = array($datosProductos, $total, $fecha, $hora, $metodo, $validez, $descuento, $this->generateSerie($resultSerie, 1, 10), $idCliente, $idUsuario);
         $data = $this->insertar($sql, $array);
         return $data;
     }
@@ -76,10 +75,9 @@ class CotizacionesModel extends Query
     // Lista Historial Compras
     public function getHistorialCotizaciones()
     {
-        $sql = "SELECT a.id_cotizacion, a.fecha_evento, a.hora_evento, a.total, b.nit, b.nombre, c.evento, a.serie, a.estado, a.metodo
+        $sql = "SELECT a.id_cotizacion, a.total, b.nit, b.nombre, a.serie, a.estado, a.metodo
                 FROM cotizaciones a 
-                INNER JOIN clientes b ON b.id_cliente = a.id_cliente
-                INNER JOIN eventos c ON c.id_evento = a.id_evento";
+                INNER JOIN clientes b ON b.id_cliente = a.id_cliente";
         return $this->consultarTodos($sql);
     }
 
@@ -94,10 +92,9 @@ class CotizacionesModel extends Query
     // Obtener la informacion de la venta
     public function getCotizacion($idCotizacion)
     {
-        $sql = "SELECT a.id_cotizacion, a.fecha_evento, a.hora_evento, a.total, a.metodo, a.productos, a.descuento, a.validez, b.telefono, b.nombre, b.direccion, b.nit, c.evento, a.serie
+        $sql = "SELECT a.id_cotizacion, a.total, a.fecha, a.hora, a.metodo, a.productos, a.descuento, a.validez, b.telefono, b.nombre, b.direccion, b.nit, a.serie
                 FROM cotizaciones a 
                 INNER JOIN clientes b ON b.id_cliente = a.id_cliente
-                INNER JOIN eventos c ON c.id_evento = a.id_evento
                 WHERE a.id_cotizacion = $idCotizacion";
         return $this->consultar($sql);
     }

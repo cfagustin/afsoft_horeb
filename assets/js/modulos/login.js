@@ -25,7 +25,7 @@ document.addEventListener('DOMContentLoaded', function(){
             errorClave.textContent = 'LA CONTRASEÑA ES REQUERIDO*'
         }else{
             // Realizar peticion al servidor (controller/Principal/validar)
-            const url = base_url + 'principal/validar';
+            const url = base_url + 'Principal/validar';
             // Crear formData
             const data = new FormData(this);
             // Crear instancia del objeto XMLHttpRequest

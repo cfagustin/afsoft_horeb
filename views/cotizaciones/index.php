@@ -15,26 +15,6 @@
                 <h5 class="card-title text-center"><i class="fa-solid fa-list-alt"></i> Cotizaciones</h5>
                 <hr>
 
-                <!--FILTRO POR FECHAS-->
-                <div class="row justify-content-between">
-                    <div class="col-md-6">
-                        <label for="fecha_evento">Fecha Evento</label>
-                        <div class="input-group">
-                            <label class="input-group-text" for="inputGroupSelect01"><i class=""></i></label>
-                            <input id="fecha_evento" class="form-control" type="date" min="<?php echo date('Y-m-d'); ?>">
-                        </div>
-
-                    </div>
-                    <div class="col-md-6">
-                        <label for="hora_evento">Hora Evento</label>
-                        <div class="input-group">
-                            <label class="input-group-text" for="inputGroupSelect01"><i class=""></i></label>
-                            <input id="hora_evento" class="form-control" type="time">
-                        </div>
-                    </div>
-                </div>
-                <hr>
-
                 <div class="btn-group btn-group-toggle mb-2" data-toggle="buttons">
                     <label class="btn btn-dark">
                         <input type="radio" checked id="barcode" name="buscarProducto"> Codigo Barras
@@ -123,19 +103,6 @@
                                 </select>
                             </div>
                         </div>
-
-                        <div class="form-group mb-3">
-                            <label for="foto">Evento</label>
-                            <div class="input-group">
-                                <label class="input-group-text" for="inputGroupSelect01"><i class="fas fa-id-card"></i></label>
-                                <select class="form-select" id="evento" name="evento">
-                                    <option selected value="">Seleccionar</option>
-                                    <?php foreach ($data['eventos'] as $evento) { ?>
-                                        <option value="<?php echo $evento['id_evento']; ?>"><?php echo $evento['evento']; ?></option>
-                                    <?php } ?>
-                                </select>
-                            </div>
-                        </div>
                     </div>
 
                     <div class="col-md-4">
@@ -195,12 +162,9 @@
                     <table class="table table-bordered table-striped table-hover nowrap" id="tblHistorial" style="width: 100%">
                         <thead>
                             <tr>
-                                <th>Fecha Evento</th>
-                                <th>Hora Evento</th>
                                 <th>Total</th>
                                 <th>Nit</th>
                                 <th>Cliente</th>
-                                <th>Evento</th>
                                 <th>N° Cotización</th>
                                 <th>Metodo Pago</th>
                                 <th></th>

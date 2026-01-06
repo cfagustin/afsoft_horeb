@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!--favicon-->
-    <link rel="icon" href="<?php echo BASE_URL; ?>assets/images/logoServifiesta.png" type="image/png" />
+    <link rel="icon" href="<?php echo BASE_URL;?>assets/images/logo_horeb2.jpg" type="image/png" width="96" height="96" style="border-radius: 10%; background-color: transparent; object-fit: cover;"/>
     <link href="<?php echo BASE_URL; ?>assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
     <link href="<?php echo BASE_URL; ?>assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
     <link href="<?php echo BASE_URL; ?>assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
@@ -48,6 +48,8 @@
             </div>
             <!--navigation-->
             <ul class="metismenu" id="menu">
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>    
                 <li>
                     <a href="<?php echo BASE_URL . 'admin'; ?>">
                         <div class="parent-icon"><i class='fas fa-home'></i>
@@ -55,6 +57,7 @@
                         <div class="menu-title">Dashboard</div>
                     </a>
                 </li>
+                <?php } ?>
 
                 <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
                 <?php if ($_SESSION['rol'] == 1) { ?>
@@ -73,6 +76,9 @@
                     </li>
                 <?php } ?>
 
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
                 <li>
                     <a href="javascript:;" class="has-arrow">
                         <div class="parent-icon"><i class="fas fa-list"></i>
@@ -82,8 +88,6 @@
                     <ul>
                         <li> <a href="<?php echo BASE_URL . 'categorias'; ?>"><i class="bx bx-right-arrow-alt"></i>Categorias</a>
                         </li>
-                        <li> <a href="<?php echo BASE_URL . 'eventos'; ?>"><i class="bx bx-right-arrow-alt"></i>Eventos</a>
-                        </li>
                         <li> <a href="<?php echo BASE_URL . 'medidas'; ?>"><i class="bx bx-right-arrow-alt"></i>Medidas</a>
                         </li>
                         <li> <a href="<?php echo BASE_URL . 'productos'; ?>"><i class="bx bx-right-arrow-alt"></i>Productos</a>
@@ -92,6 +96,7 @@
                         </li>
                     </ul>
                 </li>
+                <?php } ?>
 
                 <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
                 <?php if ($_SESSION['rol'] == 1) { ?>
@@ -104,6 +109,8 @@
                     </li>
                 <?php } ?>
 
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>      
                 <li>
                     <a href="<?php echo BASE_URL . 'clientes'; ?>">
                         <div class="parent-icon"><i class="fa-solid fa-users"></i>
@@ -111,6 +118,26 @@
                         <div class="menu-title">Clientes</div>
                     </a>
                 </li>
+                <?php } ?>
+
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 3) { ?>                
+                    <li>
+                        <a href="<?php echo BASE_URL . 'historial_clientes'; ?>">
+                            <div class="parent-icon"><i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="menu-title">Historial Clientes</div>
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="<?php echo BASE_URL . 'tipo_incumplimiento'; ?>">
+                            <div class="parent-icon"><i class="bx bx-right-arrow-alt"></i>
+                            </div>
+                            <div class="menu-title">Tipo Incumplimiento</div>
+                        </a>
+                    </li>
+                <?php } ?>
 
                 <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
                 <?php if ($_SESSION['rol'] == 1) { ?>
@@ -124,6 +151,8 @@
                 <?php } ?>
 
 
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
                 <li>
                     <a href="<?php echo BASE_URL . 'compras'; ?>">
                         <div class="parent-icon"><i class="fa-solid fa-truck"></i>
@@ -131,8 +160,10 @@
                         <div class="menu-title">Compras</div>
                     </a>
                 </li>
+                <?php } ?>
 
-
+                <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
+                <?php if ($_SESSION['rol'] == 1) { ?>
                 <li>
                     <a href="<?php echo BASE_URL . 'ventas'; ?> ">
                         <div class="parent-icon"><i class="fa-solid fa-sack-dollar"></i>
@@ -154,8 +185,10 @@
                         <div class="menu-title">Cotizaciones</div>
                     </a>
                 </li>
+                <?php } ?>
+
                 <!--VALIDAR LA SESION DEL USUARIO PARA MOSTRAR U OCULTAR CIERTAS OPCIONES DEL SISTEMA-->
-                <?php if ($_SESSION['rol'] == 1) { ?>
+                <?php if ($_SESSION['rol'] == 4) { ?>
                     <li>
                         <a href="<?php echo BASE_URL . 'reservaciones'; ?>">
                             <div class="parent-icon"><i class="fa-solid fa-people-arrows"></i>
